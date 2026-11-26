@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+  <defs>
+    <radialGradient id="flameInner" cx="50%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#FEF08A"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </radialGradient>
+    <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="35%" stop-color="#D97706"/>
+      <stop offset="70%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Divine Flame Halo Glow -->
+  <circle cx="80" cy="55" r="45" fill="url(#flameHalo)"/>
+
+  <!-- Dancing Flame -->
+  <path d="M80,20 C88,40 96,55 92,68 C88,80 72,80 68,68 C64,55 72,40 80,20 Z" fill="url(#flameInner)"/>
+  <ellipse cx="80" cy="62" rx="5" ry="10" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Clay/Brass Diya Body -->
+  <path d="M25,85 C25,120 135,120 135,85 C140,82 142,78 138,76 C120,84 40,84 22,76 C18,78 20,82 25,85 Z" fill="url(#brassBase)"/>
+  
+  <!-- Diya Rim & Ornamentation -->
+  <ellipse cx="80" cy="80" rx="55" ry="7" fill="#92400E" stroke="#FDE68A" stroke-width="1.5"/>
+  <ellipse cx="80" cy="79" rx="48" ry="4" fill="#78350F"/>
+
+  <!-- Diya Stand / Pedestal -->
+  <path d="M65,115 L60,135 L100,135 L95,115 Z" fill="url(#brassBase)"/>
+  <ellipse cx="80" cy="135" rx="28" ry="6" fill="url(#brassBase)" stroke="#FDE68A" stroke-width="1"/>
+</svg>

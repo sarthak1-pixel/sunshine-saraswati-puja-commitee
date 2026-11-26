@@ -1,355 +1,748 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sunshine Enclave Saraswati Puja Committee | Celebrating Knowledge & Culture</title>
-    <meta name="description" content="Official website of Sunshine Enclave Saraswati Puja Committee. Established 2011. Dedicated to preserving and celebrating the art, wisdom, and traditions of Maa Saraswati." />
-    
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sunshine Enclave Saraswati Puja Committee | Celebrating Knowledge & Culture</title>
+  <meta name="description" content="Official website of Sunshine Enclave Saraswati Puja Committee. Established 2011. Dedicated to preserving and celebrating the art, wisdom, and traditions of Maa Saraswati." />
+  <link rel="canonical" href="https://sarthak1-pixel.github.io/sunshine-saraswati-puja-commitee/" />
+  <meta name="google-site-verification" content="googleab0c4c67545beb7a" />
+  <meta name="theme-color" content="#7A0A10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <style>
-        :root {
-            --primary-maroon: #800000;  /* Deep Traditional Maroon */
-            --cream-bg: #FFFDF5;        /* Rich Creamy White */
-            --accent-gold: #D4AF37;      /* Classic Gold */
-            --text-dark: #2D0A0A;        /* Deep Brownish-Black */
-            --white: #FFFFFF;
-            font-family: 'Montserrat', sans-serif;
-            scroll-behavior: smooth;
-        }
+  <!-- Open Graph / Social Sharing Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sunshine Enclave Saraswati Puja Committee | Celebrating Knowledge & Culture" />
+  <meta property="og:description" content="Official website of Sunshine Enclave Saraswati Puja Committee. Established 2011. Dedicated to preserving and celebrating the art, wisdom, and traditions of Maa Saraswati." />
+  <meta property="og:url" content="https://sarthak1-pixel.github.io/sunshine-saraswati-puja-commitee/" />
+  <meta property="og:image" content="logo.png" />
 
-        /* Base & Reset */
-        *, *::before, *::after { box-sizing: border-box; }
-        body { margin: 0; background: var(--cream-bg); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
-        a { text-decoration: none; color: var(--primary-maroon); transition: 0.3s; }
+  <!-- Favicon & Touch Icon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
 
-        /* Animation Classes */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+  <!-- Google Fonts: Cinzel for Regal Elegance & Montserrat for Modern Legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
-        /* Navigation */
-        .header-nav {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            background: rgba(255, 253, 245, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 15px rgba(128, 0, 0, 0.1);
-            padding: 15px 30px;
-        }
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo-area {
-            font-family: 'Merriweather', serif;
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: var(--primary-maroon);
-        }
-        nav a {
-            margin-left: 30px;
-            color: var(--primary-maroon);
-            font-weight: 600;
-            padding: 5px 0;
-            border-bottom: 2px solid transparent;
-        }
-        nav a:hover { border-bottom: 2px solid var(--accent-gold); }
+  <!-- Font Awesome 6.5 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(45, 10, 10, 0.75), rgba(128, 0, 0, 0.7)), url('hero-background.jpg');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--cream-bg);
-        }
-        .hero h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            font-weight: 900;
-        }
-        .hero p { font-size: 1.4rem; opacity: 0.9; margin-bottom: 20px; }
-
-        /* Timer Styles */
-        .timer-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 30px 0;
-        }
-        .time-box {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--accent-gold);
-            padding: 15px;
-            border-radius: 8px;
-            min-width: 90px;
-        }
-        .time-box span {
-            display: block;
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--accent-gold);
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--accent-gold);
-            color: var(--primary-maroon);
-            padding: 15px 35px;
-            border-radius: 5px;
-            font-weight: 700;
-            transition: 0.3s;
-            cursor: pointer;
-            border: none;
-        }
-        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-
-        /* Section Styling */
-        main { max-width: 1200px; margin: 50px auto; padding: 0 30px; }
-        section { padding: 80px 0; }
-        .section-title { text-align: center; margin-bottom: 60px; }
-        .section-title h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 2.8rem;
-            color: var(--primary-maroon);
-            position: relative;
-            display: inline-block;
-        }
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            left: 50%; bottom: -15px; transform: translateX(-50%);
-            width: 70px; height: 4px; background-color: var(--accent-gold);
-        }
-
-        /* About */
-        .about-content { display: flex; gap: 50px; align-items: center; }
-        .about-text { flex: 1; }
-        .about-image { flex: 1; max-width: 400px; }
-        .about-image img { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-
-        /* Events */
-        .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        .event-card {
-            background: var(--white);
-            border-radius: 10px;
-            padding: 30px;
-            border-top: 5px solid var(--primary-maroon);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            transition: 0.4s;
-        }
-        .event-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(128, 0, 0, 0.1); }
-        .event-card i { color: var(--accent-gold); margin-right: 10px; }
-
-        /* Gallery */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; transition: 0.4s; }
-        .gallery-grid img:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-
-        /* Contribute Box */
-        .contribute-box {
-            background-color: var(--primary-maroon);
-            color: var(--cream-bg);
-            padding: 60px 40px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .contribute-box h3 { color: var(--accent-gold); font-family: 'Merriweather', serif; font-size: 2.5rem; margin-top: 0; }
-        .qr-container { background: white; display: inline-block; padding: 15px; border-radius: 10px; margin: 20px 0; }
-        .upi-id-btn { background: none; border: 1px dashed var(--accent-gold); color: var(--accent-gold); padding: 8px 15px; cursor: pointer; border-radius: 5px; }
-
-        /* Contact */
-        .contact-grid { display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px; }
-
-        /* Footer */
-        footer { background: var(--primary-maroon); color: var(--white); text-align: center; padding: 40px 20px; }
-        .social-links a { color: var(--accent-gold); font-size: 1.5rem; margin: 0 10px; }
-
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 2.5rem; }
-            .about-content { flex-direction: column; text-align: center; }
-            .nav-container { flex-direction: column; }
-            nav a { margin: 10px; }
-        }
-    </style>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    
-    <div class="header-nav">
-        <div class="nav-container">
-            <div class="logo-area">Sunshine Puja Committee</div>
-            <nav>
-                <a href="#about">About</a>
-                <a href="#events">Events</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#contribute">Contribute</a>
-                <a href="#contact">Contact</a>
-            </nav>
+
+  <!-- Subtle Traditional Alpona Grid Background -->
+  <div class="alpona-bg-pattern" aria-hidden="true"></div>
+
+  <!-- Falling Marigold & Jasmine Flower Petals Engine -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== -->
+  <header class="header-nav" role="banner">
+    <div class="nav-container">
+      <!-- Committee Emblem & Brand Name -->
+      <a href="#home" class="brand-wrapper" aria-label="Sunshine Puja Committee Home">
+        <div class="brand-emblem">
+          <img src="logo.png" id="logo" alt="Sunshine Enclave Puja Emblem" />
         </div>
+        <div class="brand-text">
+          <span class="brand-title">Sunshine Puja Committee</span>
+          <span class="brand-subtitle">Dimna, Jamshedpur • Estd. 2011</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#schedule" class="nav-link">Schedule</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contribute" class="nav-link">Contribute</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Nav Actions (Contribute CTA & Mobile Toggle) -->
+      <div class="nav-actions">
+        <a href="#contribute" class="btn-nav-contribute">
+          <i class="fas fa-hand-holding-heart"></i>
+          <span>Contribute</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+    <div class="drawer-nav-links">
+      <a href="#home"><span>Home</span> <i class="fas fa-chevron-right"></i></a>
+      <a href="#schedule"><span>📅 Puja Schedule (10–13 Feb)</span> <i class="fas fa-chevron-right"></i></a>
+      <a href="#about"><span>About Committee</span> <i class="fas fa-chevron-right"></i></a>
+      <a href="#gallery"><span>Visual Chronicle</span> <i class="fas fa-chevron-right"></i></a>
+      <a href="#contribute"><span>💛 Sponsor via UPI</span> <i class="fas fa-chevron-right"></i></a>
+      <a href="#contact"><span>Venue & Route</span> <i class="fas fa-chevron-right"></i></a>
     </div>
 
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Celebrating Wisdom, Music & Culture</h1>
-            <p>Welcome to the Sunshine Enclave Saraswati Puja Committee. United in devotion since 2011.</p>
-            
-            <div class="timer-container">
-                <div class="time-box"><span id="days">00</span>Days</div>
-                <div class="time-box"><span id="hours">00</span>Hrs</div>
-                <div class="time-box"><span id="minutes">00</span>Min</div>
-                <div class="time-box"><span id="seconds">00</span>Sec</div>
-            </div>
+    <div class="drawer-footer">
+      <a href="#contribute" class="btn-primary-gold" style="width: 100%; font-size: 0.95rem;">
+        <i class="fas fa-qrcode"></i> Donate via UPI
+      </a>
+      <div class="social-links" style="justify-content: center;">
+        <a href="https://www.instagram.com/sunshine_puja_committee?igsh=aXExczJodGl5NDh1" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://api.whatsapp.com/send?phone=919100000000" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:sunshineenclavesaraswatipujaco@gmail.com" class="social-btn" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p style="font-size: 0.75rem; color: var(--text-muted);">&copy; 2011 - 2027 Sunshine Enclave Puja Committee</p>
+    </div>
+  </aside>
 
-            <a href="#events" class="cta-button">View Event Schedule <i class="fas fa-arrow-right"></i></a>
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Quick Mobile Navigation">
+    <a href="#home" class="bottom-nav-item active">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="#schedule" class="bottom-nav-item">
+      <i class="fas fa-calendar-alt"></i>
+      <span>Schedule</span>
+    </a>
+    <a href="#contribute" class="bottom-nav-item highlight">
+      <div class="icon-wrapper">
+        <i class="fas fa-hand-holding-heart"></i>
+      </div>
+      <span>Contribute</span>
+    </a>
+    <a href="#gallery" class="bottom-nav-item">
+      <i class="fas fa-images"></i>
+      <span>Gallery</span>
+    </a>
+    <a href="#contact" class="bottom-nav-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Location</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================================================
+       HERO SECTION WITH DYNAMIC COUNTDOWN & TICKER
+       ========================================================================== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <!-- Sacred Badge -->
+      <div class="devotional-badge">
+        <i class="fas fa-om"></i>
+        <span>16th Grand Year • Vasant Panchami 2027</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1>
+        Celebrating <span class="highlight-gold">Wisdom, Art</span> & Sacred Culture
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle">
+        Welcome to the official portal of Sunshine Enclave Saraswati Puja Committee, Dimna, Mango, Jamshedpur. United in learning, music, and divine devotion to Maa Veenapani.
+      </p>
+
+      <!-- Sacred Sanskrit Invocation -->
+      <div class="shloka-banner">
+        "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता । या वीणावरदण्डमण्डितकरा या श्वेतपद्मासना ॥"
+      </div>
+
+      <!-- Live Dynamic Countdown Card -->
+      <div class="hero-countdown-card">
+        <div class="countdown-label">
+          <i class="fas fa-clock"></i>
+          <span>Counting Down to Murti Aagman & Saraswati Puja 2027</span>
         </div>
-    </section>
 
-    <main>
-        <section id="about" class="reveal">
-            <div class="section-title"><h2>Our Mission</h2></div>
-            <div class="about-content">
-                <div class="about-image"><img src="logo.png" alt="Saraswati Puja Idol" /></div>
-                <div class="about-text">
-                    <p>The Sunshine Enclave Saraswati Puja Committee, established in 2011, is dedicated to preserving and promoting the rich cultural heritage associated with Maa Saraswati, the Goddess of knowledge and arts. Our annual festival is more than a religious ritual; it is a community cornerstone, fostering unity, creativity, and learning among residents of all ages.</p>
-                    <p>We strive to organize an event that is spiritually enriching, culturally vibrant, and socially inclusive. By blending traditional puja rites with modern community engagement, we ensure the spirit of wisdom and harmony flourishes.</p>
-                    <a href="#gallery" style="font-weight: 700; color: var(--primary-maroon);">Explore Our History <i class="fas fa-chevron-right"></i></a>
-                </div>
+        <div class="countdown-grid">
+          <div class="countdown-box">
+            <span class="countdown-num" id="days">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="hours">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="minutes">00</span>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="seconds">00</span>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="countdown-date-note" id="countdown-status-note">
+          <i class="far fa-calendar-check"></i> Murti Aagman: 10 Feb 2027 (5:00 PM) • Saraswati Puja & Maha Anjali: 11 Feb 2027
+        </div>
+      </div>
+
+      <!-- Call to Action Buttons -->
+      <div class="hero-cta-group">
+        <a href="#schedule" class="btn-primary-gold">
+          <i class="fas fa-calendar-alt"></i>
+          <span>View Puja Schedule</span>
+        </a>
+        <a href="#contribute" class="btn-outline-cream">
+          <i class="fas fa-qrcode"></i>
+          <span>Sponsor via UPI</span>
+        </a>
+        <a href="#contact" class="btn-outline-cream">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Venue & Map</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Event Highlights Ticker -->
+    <div class="hero-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span><i class="fas fa-truck-loading"></i> Murti Aagman: 10 Feb 2027 • 5:00 PM</span>
+        <span><i class="fas fa-sun"></i> Maha Anjali: 11 Feb • 8:00 AM - 12:30 PM</span>
+        <span><i class="fas fa-utensils"></i> Community Khichdi Bhog: 11 Feb • 1:00 PM</span>
+        <span><i class="fas fa-guitar"></i> Cultural Sandhya: 11 Feb • 6:30 PM</span>
+        <span><i class="fas fa-water"></i> Visarjan Shobhayatra: 13 Feb • 3:30 PM</span>
+        <span><i class="fas fa-truck-loading"></i> Murti Aagman: 10 Feb 2027 • 5:00 PM</span>
+        <span><i class="fas fa-sun"></i> Maha Anjali: 11 Feb • 8:00 AM - 12:30 PM</span>
+        <span><i class="fas fa-utensils"></i> Community Khichdi Bhog: 11 Feb • 1:00 PM</span>
+        <span><i class="fas fa-guitar"></i> Cultural Sandhya: 11 Feb • 6:30 PM</span>
+        <span><i class="fas fa-water"></i> Visarjan Shobhayatra: 13 Feb • 3:30 PM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traditional Decorative Divider -->
+  <div class="alpona-divider" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       ABOUT SECTION - OUR MISSION & 16-YEAR HERITAGE
+       ========================================================================== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual Presentation -->
+        <div class="about-media-wrapper reveal">
+          <div class="about-image-card">
+            <img src="logo.png" id="about-image" alt="Saraswati Puja Idol" />
+          </div>
+          <div class="about-stat-floating">
+            <div class="about-stat-number">16th</div>
+            <div class="about-stat-label">Year of Celebration</div>
+          </div>
+        </div>
+
+        <!-- Heritage Text & Pillars -->
+        <div class="about-text-content reveal">
+          <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+            <span class="section-pretitle">Estd. 2011 • Dimna, Mango, Jamshedpur</span>
+            <h2 class="section-title" style="display: block; text-align: left;">Preserving Art, Harmony & Vidya</h2>
+          </div>
+
+          <p>
+            Established in 2011, the <strong>Sunshine Enclave Saraswati Puja Committee</strong> unites residents of Dimna and Mango, Jamshedpur, to celebrate the eternal wisdom, music, and grace of Maa Saraswati. 
+          </p>
+
+          <p>
+            Entering our 16th milestone year in 2027, our celebration brings together families and students through traditional rituals, cultural events, free education kits, and community bhog.
+          </p>
+
+          <!-- Core Pillars Grid -->
+          <div class="about-values-grid">
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-leaf"></i></div>
+              <div class="value-text">
+                <h4>Eco-Friendly Clay Idol</h4>
+                <p>100% natural clay and organic colors, preserving Subarnarekha river.</p>
+              </div>
             </div>
-        </section>
 
-        <section id="events" class="reveal">
-            <div class="section-title"><h2>The Puja Schedule</h2></div>
-            <div class="events-grid">
-                <div class="event-card">
-                    <h3>Saraswati Puja & Anjali</h3>
-                    <p>The main day of reverence. Join us for sacred prayers and the offering of books, pens, and musical instruments.</p>
-                    <div style="margin-top:15px;"><i class="far fa-calendar-alt"></i> Date: 23/01/26</div>
-                    <div><i class="far fa-clock"></i> Time: 8:00 AM - 12:00 PM</div>
-                </div>
-                <div class="event-card">
-                    <h3>Cultural Evening</h3>
-                    <p>A mesmerizing display of talent featuring classical music, dance, and drama performances by community members.</p>
-                    <div style="margin-top:15px;"><i class="fas fa-microphone-alt"></i> Date: 23/01/26 (Evening)</div>
-                    <div><i class="far fa-clock"></i> Time: 6:30 PM Onwards</div>
-                </div>
-                <div class="event-card">
-                    <h3>Bhog & Visarjan</h3>
-                    <p>Participate in the community feast bhog and the final Visarjan ceremony.</p>
-                    <div style="margin-top:15px;"><i class="fas fa-utensils"></i> Bhog: 23/01/26 (1:00 PM)</div>
-                    <div><i class="fas fa-water"></i> Visarjan: 25/01/26 (3:00 PM)</div>
-                </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-utensils"></i></div>
+              <div class="value-text">
+                <h4>Community Mahaprasad</h4>
+                <p>Hot, sanctified Khichdi Bhog served to all devotees and visitors.</p>
+              </div>
             </div>
-        </section>
 
-        <section id="gallery" class="reveal">
-            <div class="section-title"><h2>Visual Chronicle</h2></div>
-            <div class="gallery-grid">
-                <img src="gallery1.jpg" alt="Puja Celebration" />
-                <img src="gallery2.jpg" alt="Cultural Program" />
-                <img src="gallery3.jpg" alt="Decoration" />
-                <img src="gallery4.jpg" alt="Community Gathering" />
-                <img src="gallery5.jpg" alt="Aarti Ceremony" />
-                <img src="gallery6.jpg" alt="Prasad Distribution" />
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-book-reader"></i></div>
+              <div class="value-text">
+                <h4>Free Education Drive</h4>
+                <p>Distributing notebooks, pens, and study kits to local students.</p>
+              </div>
             </div>
-        </section>
 
-        <section id="contribute" class="reveal">
-            <div class="contribute-box">
-                <h3>Sponsor The Celebration</h3>
-                <p>Your contribution directly supports the idol's creation, venue decoration, and community bhog. Click below to pay via UPI or scan the QR.</p>
-                
-                <button onclick="openUPI()" class="cta-button" style="background-color: var(--white);">
-                    Pay via UPI App <i class="fas fa-mobile-alt"></i>
-                </button>
-
-                <div style="display: block; margin-top: 30px;">
-                    <div class="qr-container">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=meranaamaditya@oksbi%26pn=Sunshine%20Puja%20Committee" alt="QR Code">
-                    </div>
-                    <br>
-                    <button id="copyBtn" class="upi-id-btn" onclick="copyUPI()">
-                        <i class="far fa-copy"></i> Copy UPI ID: meranaamaditya@oksbi
-                    </button>
-                </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-theater-masks"></i></div>
+              <div class="value-text">
+                <h4>Cultural Sandhya</h4>
+                <p>Classical dance, music recitals, drama, and youth talent showcase.</p>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <section id="contact" class="reveal">
-            <div class="section-title"><h2>Connect With Us</h2></div>
-            <div class="contact-grid">
-                <div><i class="fas fa-envelope" style="font-size: 2rem; color: var(--accent-gold);"></i><h4>Email</h4><p>sunshineenclavesaraswatipujaco@gmail.com</p></div>
-                <div><i class="fas fa-phone-alt" style="font-size: 2rem; color: var(--accent-gold);"></i><h4>Phone</h4><p>+91-XXXXXXXXXX</p></div>
-                <div><i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--accent-gold);"></i><h4>Venue</h4><p>Sunshine Enclave,Dimna,Mango,Jamshedpur</p></div>
+  <!-- Traditional Decorative Divider -->
+  <div class="alpona-divider" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       PUJA SCHEDULE & RITUAL ITINERARY (INTERACTIVE TABS)
+       ========================================================================== -->
+  <section class="schedule-section" id="schedule">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-pretitle">Ritual Itinerary</span>
+        <h2 class="section-title">The Sacred Schedule</h2>
+        <p class="section-subtitle">
+          Plan your visit to the pandal with family and friends. All devotees are cordially invited to participate in the sacred Anjali, Anandamela, and Mahaprasad distribution.
+        </p>
+      </div>
+
+      <!-- Schedule Filter Tabs -->
+      <div class="schedule-tabs-container reveal">
+        <button class="schedule-tab-btn active" data-filter="all">
+          <i class="fas fa-list"></i> All Events
+        </button>
+        <button class="schedule-tab-btn" data-filter="day0">
+          <i class="fas fa-truck-loading"></i> 10 Feb: Murti Aagman
+        </button>
+        <button class="schedule-tab-btn" data-filter="day1">
+          <i class="far fa-calendar-alt"></i> 11 Feb: Puja, Anjali & Bhog
+        </button>
+        <button class="schedule-tab-btn" data-filter="day3">
+          <i class="fas fa-water"></i> 13 Feb: Visarjan
+        </button>
+      </div>
+
+      <!-- Event Cards Grid -->
+      <div class="schedule-grid">
+        <!-- Event 1: Murti Aagman -->
+        <div class="event-card reveal" data-day="day0">
+          <div class="event-day-badge" style="background: #FEF08A; color: #854D0E; border-color: #F59E0B;"><i class="fas fa-star"></i> 10 Feb 2027 • Wednesday Evening</div>
+          <h3>Maa Saraswati Murti Aagman</h3>
+          <p>Ceremonial grand arrival and welcoming of Maa Saraswati's holy idol at Sunshine Enclave with dhol, shankha, and joyous community reception.</p>
+          <div class="event-details-list">
+            <div class="event-detail-item"><i class="far fa-clock"></i> <strong>Time:</strong> 05:00 PM Onwards</div>
+            <div class="event-detail-item"><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Sunshine Enclave Pandal Entrance</div>
+            <div class="event-detail-item"><i class="fas fa-heart"></i> <strong>Occasion:</strong> Idol Arrival & Pandal Welcoming</div>
+          </div>
+          <div class="event-actions">
+            <a href="#" class="btn-add-cal" data-event-title="Maa Saraswati Murti Aagman - Sunshine Enclave" data-start="20270210T113000Z" data-end="20270210T143000Z">
+              <i class="far fa-calendar-plus"></i> Add to Calendar
+            </a>
+            <button class="btn-share-event" data-event-title="Maa Saraswati Murti Aagman (10 Feb)" aria-label="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 2: Bodhon & Maha Pushpanjali -->
+        <div class="event-card reveal" data-day="day1">
+          <div class="event-day-badge"><i class="far fa-clock"></i> 11 Feb 2027 • Thursday Morning</div>
+          <h3>Saraswati Puja & Maha Anjali</h3>
+          <p>Kalash sthapana, sacred Vedic rites, and Maha Pushpanjali in three batches. Devotees offer yellow flowers, books, pens, and instruments.</p>
+          <div class="event-details-list">
+            <div class="event-detail-item"><i class="far fa-clock"></i> <strong>Time:</strong> 08:00 AM - 12:30 PM</div>
+            <div class="event-detail-item"><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Main Sanctum Stage</div>
+            <div class="event-detail-item"><i class="fas fa-book"></i> <strong>Dress Code:</strong> Traditional Yellow / White Attire</div>
+          </div>
+          <div class="event-actions">
+            <a href="#" class="btn-add-cal" data-event-title="Maha Saraswati Pushpanjali 2027 - Sunshine Enclave" data-start="20270211T023000Z" data-end="20270211T070000Z">
+              <i class="far fa-calendar-plus"></i> Add to Calendar
+            </a>
+            <button class="btn-share-event" data-event-title="Maha Saraswati Puja & Pushpanjali (11 Feb)" aria-label="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- Event 4: Khichdi Mahaprasad Bhog -->
+        <div class="event-card reveal" data-day="day1">
+          <div class="event-day-badge"><i class="far fa-clock"></i> 11 Feb 2027 • Thursday Afternoon</div>
+          <h3>Community Khichdi Mahaprasad Bhog</h3>
+          <p>Sanctified hot Khichdi Bhog, Labra (mixed vegetables), Chutney, and Payesh served lovingly to all residents, devotees, and guests.</p>
+          <div class="event-details-list">
+            <div class="event-detail-item"><i class="far fa-clock"></i> <strong>Time:</strong> 01:00 PM - 03:30 PM</div>
+            <div class="event-detail-item"><i class="fas fa-utensils"></i> <strong>Prasad:</strong> Pure Vegetarian Satvik Bhog</div>
+            <div class="event-detail-item"><i class="fas fa-users"></i> <strong>Capacity:</strong> Open to All Community Members</div>
+          </div>
+          <div class="event-actions">
+            <a href="#" class="btn-add-cal" data-event-title="Community Khichdi Mahaprasad 2027 - Sunshine Enclave" data-start="20270211T073000Z" data-end="20270211T100000Z">
+              <i class="far fa-calendar-plus"></i> Add to Calendar
+            </a>
+            <button class="btn-share-event" data-event-title="Community Khichdi Bhog (11 Feb)" aria-label="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 5: Cultural Evening -->
+        <div class="event-card reveal" data-day="day1">
+          <div class="event-day-badge"><i class="far fa-clock"></i> 11 Feb 2027 • Thursday Evening</div>
+          <h3>Cultural Sandhya & Anandamela</h3>
+          <p>Performances featuring classical dance, music, children's drama, and student merit awards distribution.</p>
+          <div class="event-details-list">
+            <div class="event-detail-item"><i class="far fa-clock"></i> <strong>Time:</strong> 06:30 PM - 10:00 PM</div>
+            <div class="event-detail-item"><i class="fas fa-microphone-alt"></i> <strong>Performances:</strong> Classical Dance, Music & Drama</div>
+            <div class="event-detail-item"><i class="fas fa-award"></i> <strong>Special:</strong> Student Merit Awards Distribution</div>
+          </div>
+          <div class="event-actions">
+            <a href="#" class="btn-add-cal" data-event-title="Cultural Sandhya 2027 - Sunshine Enclave" data-start="20270211T130000Z" data-end="20270211T163000Z">
+              <i class="far fa-calendar-plus"></i> Add to Calendar
+            </a>
+            <button class="btn-share-event" data-event-title="Cultural Sandhya & Anandamela (11 Feb)" aria-label="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 6: Shobhayatra & Visarjan -->
+        <div class="event-card reveal" data-day="day3">
+          <div class="event-day-badge"><i class="far fa-clock"></i> 13 Feb 2027 • Saturday Afternoon</div>
+          <h3>Sindoor Khela & Visarjan Procession</h3>
+          <p>Traditional Sindoor Utsav, Dhunuchi Naach, followed by a grand, disciplined immersion rally to Subarnarekha Ghat.</p>
+          <div class="event-details-list">
+            <div class="event-detail-item"><i class="far fa-clock"></i> <strong>Time:</strong> 03:00 PM - 06:30 PM</div>
+            <div class="event-detail-item"><i class="fas fa-drum"></i> <strong>Procession:</strong> Dimna Road Shobhayatra</div>
+            <div class="event-detail-item"><i class="fas fa-water"></i> <strong>Immersion:</strong> Eco-friendly Ghat Ceremony</div>
+          </div>
+          <div class="event-actions">
+            <a href="#" class="btn-add-cal" data-event-title="Visarjan Shobhayatra 2027 - Sunshine Enclave" data-start="20270213T093000Z" data-end="20270213T130000Z">
+              <i class="far fa-calendar-plus"></i> Add to Calendar
+            </a>
+            <button class="btn-share-event" data-event-title="Sindoor Khela & Visarjan Procession (13 Feb)" aria-label="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==========================================================================
+       VISUAL CHRONICLE & MEMORIES GALLERY (2011 - 2026)
+       ========================================================================== -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-pretitle">Photographic Journey</span>
+        <h2 class="section-title">Visual Chronicle (2011–2027)</h2>
+        <p class="section-subtitle">
+          Capturing unforgettable moments of devotion, radiant illumination, joyous cultural programs, and community celebrations through the years.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="gallery-filters reveal">
+        <button class="gallery-filter-btn active" data-category="all">All Photos</button>
+        <button class="gallery-filter-btn" data-category="idol">Maa Pratima</button>
+        <button class="gallery-filter-btn" data-category="cultural">Cultural Sandhya</button>
+        <button class="gallery-filter-btn" data-category="pandal">Pandal & Lighting</button>
+        <button class="gallery-filter-btn" data-category="bhog">Community Bhog</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid">
+        <!-- Photo 1: Puja Celebration -->
+        <div class="gallery-item reveal" data-category="idol">
+          <img src="gallery1.jpg" id="gallery1" alt="Puja Celebration" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Puja Celebration</div>
+            <div class="gallery-year">Sunshine Enclave Sanctum • 2025</div>
+          </div>
+        </div>
+
+        <!-- Photo 2: Cultural Program -->
+        <div class="gallery-item reveal" data-category="cultural">
+          <img src="gallery2.jpg" id="gallery2" alt="Cultural Program" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Cultural Program</div>
+            <div class="gallery-year">Cultural Sandhya Stage • 2024</div>
+          </div>
+        </div>
+
+        <!-- Photo 3: Decoration -->
+        <div class="gallery-item reveal" data-category="pandal">
+          <img src="gallery3.jpg" id="gallery3" alt="Decoration" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Pandal Decoration & Lights</div>
+            <div class="gallery-year">Festive Dimna Lights • 2024</div>
+          </div>
+        </div>
+
+        <!-- Photo 4: Community Gathering -->
+        <div class="gallery-item reveal" data-category="idol">
+          <img src="gallery4.jpg" id="gallery4" alt="Community Gathering" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Community Gathering</div>
+            <div class="gallery-year">Devotion in Yellow • 2023</div>
+          </div>
+        </div>
+
+        <!-- Photo 5: Aarti Ceremony -->
+        <div class="gallery-item reveal" data-category="cultural">
+          <img src="gallery5.jpg" id="gallery5" alt="Aarti Ceremony" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Aarti Ceremony & Dhunuchi</div>
+            <div class="gallery-year">Rhythm & Devotion • 2023</div>
+          </div>
+        </div>
+
+        <!-- Photo 6: Prasad Distribution -->
+        <div class="gallery-item reveal" data-category="bhog">
+          <img src="gallery6.jpg" id="gallery6" alt="Prasad Distribution" />
+          <div class="gallery-overlay">
+            <div class="gallery-caption">Prasad Distribution</div>
+            <div class="gallery-year">Love in Every Meal • 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Fullscreen Modal -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Lightbox Viewer">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <button id="lightbox-prev" class="lightbox-prev" aria-label="Previous Image"><i class="fas fa-chevron-left"></i></button>
+    <button id="lightbox-next" class="lightbox-next" aria-label="Next Image"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged gallery view" />
+      <div id="lightbox-caption" class="lightbox-caption-text"></div>
+    </div>
+  </div>
+
+  <!-- Traditional Decorative Divider -->
+  <div class="alpona-divider" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       CONTRIBUTE & SPONSOR THE CELEBRATION (UPI PORTAL)
+       ========================================================================== -->
+  <section class="contribute-section" id="contribute">
+    <div class="container">
+      <div class="contribute-container reveal">
+        <div class="contribute-grid">
+          <!-- Text Intro & Presets -->
+          <div class="contribute-intro">
+            <span class="devotional-badge" style="background: rgba(212, 175, 55, 0.2); border-color: var(--accent-gold);">
+              <i class="fas fa-hand-holding-heart"></i> Sacred Contribution (दान व सहयोग)
+            </span>
+            <h3>Sponsor The Celebration & Vidya Fund</h3>
+            <p>
+              Your generous contribution directly funds the eco-friendly clay idol, venue decorations, free education kits for local students, and the community Khichdi Mahaprasad served to over a thousand devotees.
+            </p>
+
+            <!-- Preset Donation Chips -->
+            <div class="donation-presets-title">
+              <i class="fas fa-coins"></i> Select Contribution Amount (₹)
             </div>
-        </section>
-    </main>
+            <div class="donation-chips-group">
+              <button class="chip-btn" data-amount="101">₹101 <small>(Pushpanjali)</small></button>
+              <button class="chip-btn" data-amount="251">₹251 <small>(Prasad Sewa)</small></button>
+              <button class="chip-btn active" data-amount="501">₹501 <small>(Bhog Sponsor)</small></button>
+              <button class="chip-btn" data-amount="1101">₹1,101 <small>(Cultural Patron)</small></button>
+              <button class="chip-btn" data-amount="2100">₹2,100 <small>(Grand Patron)</small></button>
+            </div>
 
-    <footer>
-        <div class="logo-area" style="color: var(--accent-gold); margin-bottom: 20px;">Sunshine Puja Committee</div>
+            <!-- Custom Amount Input -->
+            <div class="custom-amount-box">
+              <span>₹</span>
+              <input type="number" id="custom-donation-amount" placeholder="Or enter custom amount..." min="10" />
+            </div>
+
+            <!-- Transparency Guarantee -->
+            <div class="transparency-box">
+              <h5><i class="fas fa-shield-alt"></i> Transparency & Utilization Pledge</h5>
+              <div class="transparency-list">
+                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 40% Idol & Pandal Setup</div>
+                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 35% Community Khichdi Bhog</div>
+                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 15% Cultural Lighting & Sound</div>
+                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 10% Free School Books & Slates</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic QR Code & Payment Card -->
+          <div class="payment-card">
+            <h4>Instant UPI Payment</h4>
+            <p>Scan with any UPI app on your phone or tap below to pay directly.</p>
+
+            <div class="qr-code-wrapper">
+              <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=meranaamaditya@oksbi%26pn=Sunshine%20Puja%20Committee%26am=501%26cu=INR" alt="Dynamic UPI QR Code" />
+            </div>
+
+            <div class="current-amount-badge" id="current-amount-badge">
+              Selected Amount: ₹501
+            </div>
+
+            <!-- Mobile Deep Link Button -->
+            <a id="btn-open-upi-app" href="upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&am=501&cu=INR" class="btn-open-upi">
+              <i class="fas fa-mobile-alt"></i> Pay via UPI App (GPay / PhonePe / Paytm)
+            </a>
+
+            <!-- Copy UPI ID Button -->
+            <button id="btn-copy-upi" class="upi-copy-btn">
+              <i class="far fa-copy"></i> Copy UPI ID: <strong>meranaamaditya@oksbi</strong>
+            </button>
+
+            <!-- Accepted UPI Apps Logos -->
+            <div class="upi-accepted-apps">
+              <i class="fab fa-google-pay" title="Google Pay"></i>
+              <i class="fas fa-wallet" title="PhonePe / Paytm"></i>
+              <i class="fas fa-university" title="BHIM / All Banks"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==========================================================================
+       VENUE, MAP & CONTACT HUB
+       ========================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-pretitle">Reach The Pandal</span>
+        <h2 class="section-title">Connect & Visit Us</h2>
+        <p class="section-subtitle">
+          Located in Dimna, Mango, Jamshedpur. Follow the golden LED lighting arch from Dimna Chowk directly to the Sunshine Enclave Pandal ground.
+        </p>
+      </div>
+
+      <div class="contact-layout reveal">
+        <!-- Contact Cards Grid -->
+        <div class="contact-cards-grid">
+          <div class="contact-info-card">
+            <div class="contact-icon-wrapper"><i class="fas fa-map-marked-alt"></i></div>
+            <h4>Festival Venue</h4>
+            <p>Sunshine Enclave Pandal Ground, Dimna, Mango, Jamshedpur, Jharkhand - 831012</p>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon-wrapper"><i class="fas fa-envelope-open-text"></i></div>
+            <h4>Official Email</h4>
+            <p><a href="mailto:sunshineenclavesaraswatipujaco@gmail.com">sunshineenclavesaraswatipujaco@gmail.com</a></p>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon-wrapper"><i class="fab fa-whatsapp"></i></div>
+            <h4>WhatsApp Helpline</h4>
+            <p><a href="https://api.whatsapp.com/send?phone=919100000000" target="_blank" rel="noopener">+91-XXXXXXXXXX (Committee Desk)</a></p>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon-wrapper"><i class="fab fa-instagram"></i></div>
+            <h4>Instagram Chronicle</h4>
+            <p><a href="https://www.instagram.com/sunshine_puja_committee?igsh=aXExczJodGl5NDh1" target="_blank" rel="noopener">@sunshine_puja_committee</a></p>
+          </div>
+        </div>
+
+        <!-- Interactive Google Map Embed -->
+        <div class="map-wrapper">
+          <!-- Google Maps Iframe for Dimna, Mango, Jamshedpur -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14717.382834377723!2d86.208479!3d22.827658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f5e396d2e67cb3%3A0xc36d7aa297adbc30!2sDimna%2C%20Mango%2C%20Jamshedpur%2C%20Jharkhand!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+            title="Sunshine Enclave Saraswati Puja Venue Map"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+          <a href="https://maps.google.com/?q=Sunshine+Enclave+Dimna+Mango+Jamshedpur" target="_blank" rel="noopener" class="map-directions-btn">
+            <i class="fas fa-directions"></i> Get Driving Directions on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer role="contentinfo">
+    <div class="footer-container">
+      <!-- Footer Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">Sunshine Puja Committee</div>
+        <p class="footer-about">
+          Established in 2011 at Sunshine Enclave, Dimna, Mango, Jamshedpur. Committed to celebrating Indian arts, fostering community harmony, and supporting children's education under the benign blessings of Maa Saraswati.
+        </p>
         <div class="social-links">
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="https://www.instagram.com/sunshine_puja_committee?igsh=aXExczJodGl5NDh1"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sunshine_puja_committee?igsh=aXExczJodGl5NDh1" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://api.whatsapp.com/send?phone=919100000000" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
-        <p style="opacity: 0.6; margin-top: 20px;">&copy; 2011 - 2026 Sunshine Enclave Saraswati Puja Committee.All Rights Reserved</p>
-    </footer>
+      </div>
 
-    <script>
-        // Timer Logic
-        function updateTimer() {
-            const target = new Date("January 23, 2026 08:00:00").getTime();
-            const now = new Date().getTime();
-            const diff = target - now;
-            if (diff < 0) return;
-            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
-        }
-        setInterval(updateTimer, 1000);
-        updateTimer();
+      <!-- Quick Navigation -->
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#schedule">Puja Schedule (10–13 Feb)</a></li>
+          <li><a href="#about">About Our Heritage</a></li>
+          <li><a href="#gallery">Visual Chronicle</a></li>
+          <li><a href="#contribute">Contribute via UPI</a></li>
+        </ul>
+      </div>
 
-        // Reveal Logic
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
-            }
-        }
-        window.addEventListener("scroll", reveal);
-        reveal();
+      <!-- Support & UPI -->
+      <div class="footer-col">
+        <h4>Devotee Support</h4>
+        <ul class="footer-links">
+          <li><a href="#contribute">UPI Donation Portal</a></li>
+          <li><a href="#contact">Venue Directions</a></li>
+          <li><a href="https://api.whatsapp.com/send?phone=919100000000" target="_blank" rel="noopener">WhatsApp Helpline</a></li>
+          <li><a href="https://www.instagram.com/sunshine_puja_committee?igsh=aXExczJodGl5NDh1" target="_blank" rel="noopener">Instagram Page</a></li>
+          <li><a href="mailto:sunshineenclavesaraswatipujaco@gmail.com">Contact Committee</a></li>
+        </ul>
+      </div>
+    </div>
 
-        // UPI Logic
-        function openUPI() {
-            window.location.href = "upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&cu=INR";
-        }
-        function copyUPI() {
-            navigator.clipboard.writeText("meranaamaditya@oksbi");
-            const btn = document.getElementById("copyBtn");
-            btn.innerHTML = "<i class='fas fa-check'></i> Copied!";
-            setTimeout(() => { btn.innerHTML = "<i class='far fa-copy'></i> Copy UPI ID: meranaamaditya@oksbi"; }, 2000);
-        }
-    </script>
+    <!-- Bottom Copyright & Credit -->
+    <div class="footer-bottom">
+      <div>
+        &copy; 2011 - 2027 <strong>Sunshine Enclave Saraswati Puja Committee</strong>. All Rights Reserved.
+      </div>
+      <div>
+        Devoted to Knowledge, Music & Harmony • Dimna, Mango, Jamshedpur, Jharkhand
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Global Toast Notification Element -->
+  <div id="global-toast" class="toast-notification" aria-live="polite"></div>
+
+  <!-- Custom Script Suite -->
+  <script src="js/script.js"></script>
 </body>
 </html>

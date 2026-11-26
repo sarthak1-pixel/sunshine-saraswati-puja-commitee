@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#FFDF73"/>
+      <stop offset="100%" stop-color="#B38728"/>
+    </linearGradient>
+  </defs>
+  <!-- Background subtle wave -->
+  <path d="M0,60 C300,10 600,110 900,40 C1050,10 1150,80 1200,60 L1200,120 L0,120 Z" fill="#800000" fill-opacity="0.04"/>
+  <!-- Central Ornamental Mandala -->
+  <g transform="translate(600, 60)" stroke="url(#goldGrad)" stroke-width="2" fill="none">
+    <circle r="45" stroke-dasharray="4 3"/>
+    <circle r="32" stroke-width="1.5"/>
+    <circle r="18" fill="url(#goldGrad)" fill-opacity="0.15"/>
+    <circle r="6" fill="url(#goldGrad)"/>
+    <!-- Lotus Petals radiating -->
+    <path d="M0,-32 C-8,-20 -8,-10 0,0 C8,-10 8,-20 0,-32 Z" fill="url(#goldGrad)" fill-opacity="0.2"/>
+    <path d="M0,32 C-8,20 -8,10 0,0 C8,10 8,20 0,32 Z" fill="url(#goldGrad)" fill-opacity="0.2"/>
+    <path d="M-32,0 C-20,-8 -10,-8 0,0 C-10,8 -20,8 -32,0 Z" fill="url(#goldGrad)" fill-opacity="0.2"/>
+    <path d="M32,0 C20,-8 10,-8 0,0 C10,8 20,8 32,0 Z" fill="url(#goldGrad)" fill-opacity="0.2"/>
+    <path d="M-22,-22 C-14,-14 -8,-8 0,0 C-8,-8 -14,-14 -22,-22 Z"/>
+    <path d="M22,22 C14,14 8,8 0,0 C8,8 14,14 22,22 Z"/>
+    <path d="M-22,22 C-14,14 -8,8 0,0 C-8,8 -14,14 -22,22 Z"/>
+    <path d="M22,-22 C14,-14 8,-8 0,0 C8,-8 14,-14 22,-22 Z"/>
+  </g>
+  <!-- Left Filigree Scroll -->
+  <path d="M540,60 C480,30 420,80 360,50 C300,20 240,70 180,50 C120,30 60,60 0,60" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M530,68 C470,42 415,86 355,58 C295,30 235,76 175,58 C115,40 55,68 0,68" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.6"/>
+  <!-- Right Filigree Scroll -->
+  <path d="M660,60 C720,30 780,80 840,50 C900,20 960,70 1020,50 C1080,30 1140,60 1200,60" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M670,68 C730,42 785,86 845,58 C905,30 965,76 1025,58 C1085,40 1145,68 1200,68" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.6"/>
+  <!-- Decorative small circles -->
+  <circle cx="360" cy="50" r="4" fill="url(#goldGrad)"/>
+  <circle cx="180" cy="50" r="4" fill="url(#goldGrad)"/>
+  <circle cx="840" cy="50" r="4" fill="url(#goldGrad)"/>
+  <circle cx="1020" cy="50" r="4" fill="url(#goldGrad)"/>
+</svg>
