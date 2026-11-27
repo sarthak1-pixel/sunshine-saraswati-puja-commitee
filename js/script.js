@@ -583,7 +583,7 @@ function initNavigation() {
       header.classList.toggle('scrolled', scrollY > 40);
     }
     if (backToTopBtn) {
-      backToTopBtn.classList.toggle('show', scrollY > 400);
+      backToTopBtn.classList.toggle('show', scrollY > 650);
     }
   }, { passive: true });
 
