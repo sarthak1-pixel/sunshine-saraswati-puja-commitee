@@ -3187,6 +3187,31 @@ footer {
   justify-content: center;
 }
 
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--primary-maroon);
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-outline-gold:hover {
+  background: var(--cream-alt);
+  border-color: var(--primary-maroon);
+}
+
+.mt-2 {
+  margin-top: 10px;
+}
+
 /* ==========================================================================
    SACRED DIGITAL CERTIFICATE STYLING (THE ACTUAL E-RECEIPT)
    ========================================================================== */

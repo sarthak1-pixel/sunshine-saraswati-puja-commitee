@@ -732,6 +732,8 @@ function initDaanReceipt() {
   const printBtn = document.getElementById('btn-print-receipt');
   const downloadBtn = document.getElementById('btn-download-receipt-png');
   const shareBtn = document.getElementById('btn-share-receipt-whatsapp');
+  const generateOnlyBtn = document.getElementById('btn-create-receipt-only');
+  const createReceiptBtn = document.getElementById('btn-create-receipt');
 
   // Certificate display elements
   const certReceiptNo = document.getElementById('cert-receipt-no');
@@ -746,7 +748,21 @@ function initDaanReceipt() {
   const certUtrRow = document.getElementById('cert-utr-row');
 
   let currentReceiptData = null;
-  let activeTemplate = 'modern'; // Default to popular Modern Luxury Medal
+  let activeTemplate = 'heritage'; // Finalised Official Committee Template (Template 1)
+  let lastSubmitAction = 'pay'; // 'pay' (Opens UPI + generates) or 'generate' (receipt only)
+
+  if (generateOnlyBtn) {
+    generateOnlyBtn.addEventListener('click', () => {
+      lastSubmitAction = 'generate';
+      if (form) form.requestSubmit();
+    });
+  }
+
+  if (createReceiptBtn) {
+    createReceiptBtn.addEventListener('click', () => {
+      lastSubmitAction = 'pay';
+    });
+  }
 
   // Form quick amount chips
   amountChips.forEach(chip => {
@@ -931,6 +947,17 @@ function initDaanReceipt() {
       }
 
       showToast('Daan e-Receipt generated & recorded successfully! 🙏✨');
+
+      // If user tapped "Pay via UPI & Generate", launch UPI on mobile immediately
+      if (lastSubmitAction === 'pay') {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          const upiUrl = `upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&am=${amount}&cu=INR&tn=Puja%20Daan%20${receiptNo}`;
+          setTimeout(() => {
+            window.location.href = upiUrl;
+          }, 450);
+        }
+      }
     });
   }
 
@@ -1008,7 +1035,7 @@ function downloadReceiptAsPNG(data) {
   canvas.width = 1200;
   canvas.height = 840;
   const ctx = canvas.getContext('2d');
-  const tpl = data.template || 'modern';
+  const tpl = data.template || 'heritage'; // Default to Finalised Template 1 (Heritage)
   const logoImg = document.getElementById('logo') || document.querySelector('.brand-emblem img');
 
   // Common Logo Draw Helper

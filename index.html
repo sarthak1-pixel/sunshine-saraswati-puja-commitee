@@ -701,25 +701,25 @@
 
           <!-- Template Selector Radio Group -->
           <div class="template-selector-group">
-            <label class="template-selector-title"><i class="fas fa-palette"></i> Select Official Receipt Design Template:</label>
+            <label class="template-selector-title"><i class="fas fa-palette"></i> Official Receipt Design Template:</label>
             <div class="template-options-grid">
-              <label class="template-option-card" data-tpl="heritage">
-                <input type="radio" name="receipt-template" value="heritage" />
+              <label class="template-option-card active" data-tpl="heritage">
+                <input type="radio" name="receipt-template" value="heritage" checked />
                 <span class="tpl-icon">🏛️</span>
                 <div class="tpl-info">
                   <strong>Heritage Parchment</strong>
-                  <small>शाही धरोहर • Classic Gold Filigree</small>
+                  <small>शाही धरोहर • Official Committee Final Choice</small>
                 </div>
+                <span class="tpl-badge-popular">FINALISED</span>
               </label>
 
-              <label class="template-option-card active" data-tpl="modern">
-                <input type="radio" name="receipt-template" value="modern" checked />
+              <label class="template-option-card" data-tpl="modern">
+                <input type="radio" name="receipt-template" value="modern" />
                 <span class="tpl-icon">🌟</span>
                 <div class="tpl-info">
                   <strong>Modern Luxury Medal</strong>
                   <small>आधुनिक पदक • 3D Seal & Split Dossier</small>
                 </div>
-                <span class="tpl-badge-popular">POPULAR</span>
               </label>
 
               <label class="template-option-card" data-tpl="scroll">
@@ -734,8 +734,11 @@
           </div>
 
           <div class="receipt-form-actions">
-            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block">
-              <i class="fas fa-certificate"></i> Generate & View Official Daan Receipt
+            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block" data-action="pay">
+              <i class="fas fa-mobile-alt"></i> Pay via UPI & Generate Official Receipt
+            </button>
+            <button type="button" id="btn-create-receipt-only" class="btn-outline-gold btn-block mt-2" data-action="generate">
+              <i class="fas fa-receipt"></i> Already Transferred? Just Generate e-Receipt
             </button>
           </div>
         </form>
@@ -746,17 +749,17 @@
 
         <!-- Live Style Switcher Toolbar -->
         <div class="receipt-style-toolbar">
-          <span class="rst-label"><i class="fas fa-sliders-h"></i> Receipt Template:</span>
+          <span class="rst-label"><i class="fas fa-sliders-h"></i> Receipt Style:</span>
           <div class="rst-buttons">
-            <button type="button" class="btn-rst-switch" data-tpl="heritage">🏛️ Heritage</button>
-            <button type="button" class="btn-rst-switch active" data-tpl="modern">🌟 Modern Luxury</button>
+            <button type="button" class="btn-rst-switch active" data-tpl="heritage">🏛️ Heritage (Finalised)</button>
+            <button type="button" class="btn-rst-switch" data-tpl="modern">🌟 Modern Luxury</button>
             <button type="button" class="btn-rst-switch" data-tpl="scroll">📜 Royal Scroll</button>
           </div>
         </div>
 
         <div class="receipt-preview-wrapper" id="receipt-preview-wrapper">
-          <!-- The visual certificate with theme classes -->
-          <div class="sacred-certificate theme-modern" id="sacred-certificate">
+          <!-- The visual certificate with theme classes (Default Template 1: Heritage) -->
+          <div class="sacred-certificate theme-heritage" id="sacred-certificate">
             <div class="cert-border-outer">
               <div class="cert-border-inner">
 
