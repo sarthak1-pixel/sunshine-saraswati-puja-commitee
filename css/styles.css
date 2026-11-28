@@ -2027,6 +2027,104 @@ section {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* Contribute Section Embedded Form Styles */
+.contribute-intro .daan-receipt-form .form-group {
+  margin-bottom: 16px;
+}
+
+.contribute-intro .daan-receipt-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .contribute-intro .daan-receipt-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.contribute-intro .daan-receipt-form label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFDF8;
+  margin-bottom: 6px;
+}
+
+.contribute-intro .daan-receipt-form label i {
+  color: var(--basanti-yellow);
+  margin-right: 4px;
+}
+
+.contribute-intro .daan-receipt-form .required {
+  color: #FCA5A5;
+}
+
+.contribute-intro .daan-receipt-form .optional-hint {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #FCEFD2;
+  font-style: italic;
+  margin-left: 4px;
+}
+
+.contribute-intro .daan-receipt-form input,
+.contribute-intro .daan-receipt-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--accent-gold);
+  background: #FFFFFF;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: var(--transition);
+  outline: none;
+}
+
+.contribute-intro .daan-receipt-form input:focus,
+.contribute-intro .daan-receipt-form select:focus {
+  border-color: var(--basanti-yellow);
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+}
+
+.btn-pay-receipt {
+  padding: 14px 20px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.45);
+}
+
+.pay-trust-badges {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  background: rgba(122, 10, 16, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.pay-trust-badges .ptb-item {
+  font-size: 0.78rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pay-trust-badges .ptb-item i {
+  color: #10B981;
+  font-size: 0.9rem;
+}
+
 /* Transparency Breakdown */
 .transparency-box {
   background: rgba(0, 0, 0, 0.25);

@@ -541,231 +541,151 @@
   <section class="contribute-section" id="contribute">
     <div class="container">
       <div class="contribute-container reveal">
-        <div class="contribute-grid">
-          <!-- Text Intro & Presets -->
-          <div class="contribute-intro">
-            <span class="devotional-badge" style="background: rgba(212, 175, 55, 0.2); border-color: var(--accent-gold);">
-              <i class="fas fa-hand-holding-heart"></i> Sacred Contribution (दान व सहयोग)
-            </span>
-            <h3>Sponsor The Celebration & Vidya Fund</h3>
-            <p>
-              Your generous contribution directly funds the eco-friendly clay idol, venue decorations, free education kits for local students, and the community Khichdi Mahaprasad served to over a thousand devotees.
-            </p>
+        <form id="daan-receipt-form" class="daan-receipt-form" onsubmit="return false;">
+          <div class="contribute-grid">
+            <!-- Left Column: Devotee & Sewa Form Details -->
+            <div class="contribute-intro">
+              <span class="devotional-badge" style="background: rgba(212, 175, 55, 0.2); border-color: var(--accent-gold);">
+                <i class="fas fa-hand-holding-heart"></i> Sacred Contribution & Automated e-Receipt (दान व सहयोग)
+              </span>
+              <h3>Sponsor The Celebration & Vidya Fund</h3>
+              <p>
+                Your sacred offering directly funds the eco-friendly clay idol, student education kits, and community Khichdi Mahaprasad. Fill your details below to pay via UPI and receive your official committee e-receipt with PDF attachment directly in your inbox.
+              </p>
 
-            <!-- Preset Donation Chips -->
-            <div class="donation-presets-title">
-              <i class="fas fa-coins"></i> Select Contribution Amount (₹)
-            </div>
-            <div class="donation-chips-group">
-              <button class="chip-btn" data-amount="101">₹101 <small>(Pushpanjali)</small></button>
-              <button class="chip-btn" data-amount="251">₹251 <small>(Prasad Sewa)</small></button>
-              <button class="chip-btn active" data-amount="501">₹501 <small>(Bhog Sponsor)</small></button>
-              <button class="chip-btn" data-amount="1101">₹1,101 <small>(Cultural Patron)</small></button>
-              <button class="chip-btn" data-amount="2100">₹2,100 <small>(Grand Patron)</small></button>
+              <!-- Devotee Offering Input Fields -->
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="donor-name"><i class="fas fa-user"></i> Devotee / Contributor Name <span class="required">*</span></label>
+                  <input type="text" id="donor-name" placeholder="e.g., Shri Rajesh Kumar Sharma & Family" required maxlength="60" />
+                </div>
+
+                <div class="form-group flex-1">
+                  <label for="donor-phone"><i class="fas fa-phone-alt"></i> Contact / WhatsApp <span class="required">*</span></label>
+                  <input type="tel" id="donor-phone" placeholder="e.g., 9876543210" required maxlength="15" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="donor-email"><i class="fas fa-envelope"></i> Email Address <span class="optional-hint">(PDF receipt sent here)</span> <span class="required">*</span></label>
+                  <input type="email" id="donor-email" placeholder="e.g., devotee@gmail.com" required maxlength="80" />
+                </div>
+
+                <div class="form-group flex-2">
+                  <label for="donor-address"><i class="fas fa-home"></i> House / Flat Address & Colony <span class="required">*</span></label>
+                  <input type="text" id="donor-address" placeholder="e.g., Flat 302, Sunshine Enclave, Dimna, Jamshedpur" required maxlength="100" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="donor-sewa"><i class="fas fa-hand-holding-heart"></i> Dedicated Sewa Cause</label>
+                <select id="donor-sewa">
+                  <option value="Community Khichdi Mahaprasad & Bhog">Community Khichdi Mahaprasad & Bhog</option>
+                  <option value="Vidya Kits & Student Education Fund">Vidya Kits & Student Education Fund</option>
+                  <option value="Maa Saraswati Pratima & Sanctum Sponsor">Maa Saraswati Pratima & Sanctum Sponsor</option>
+                  <option value="Pushpanjali & Maha Anjali Sankalpa">Pushpanjali & Maha Anjali Sankalpa</option>
+                  <option value="Cultural Sandhya & Illumination Patron">Cultural Sandhya & Illumination Patron</option>
+                  <option value="General Festival Organization Fund">General Festival Organization Fund</option>
+                </select>
+              </div>
+
+              <!-- Preset Donation Chips -->
+              <div class="donation-presets-title">
+                <i class="fas fa-coins"></i> Select Contribution Amount (₹) <span class="required">*</span>
+              </div>
+              <div class="donation-chips-group form-amount-chips" id="form-amount-chips">
+                <button type="button" class="chip-btn form-amount-chip" data-amt="101" data-amount="101">₹101 <small>(Pushpanjali)</small></button>
+                <button type="button" class="chip-btn form-amount-chip" data-amt="251" data-amount="251">₹251 <small>(Prasad Sewa)</small></button>
+                <button type="button" class="chip-btn form-amount-chip active" data-amt="501" data-amount="501">₹501 <small>(Bhog Sponsor)</small></button>
+                <button type="button" class="chip-btn form-amount-chip" data-amt="1101" data-amount="1101">₹1,101 <small>(Patron)</small></button>
+                <button type="button" class="chip-btn form-amount-chip" data-amt="2101" data-amount="2101">₹2,101 <small>(Grand Patron)</small></button>
+                <button type="button" class="chip-btn form-amount-chip" data-amt="5101" data-amount="5101">₹5,101 <small>(Sanctum)</small></button>
+              </div>
+
+              <!-- Custom Amount Input -->
+              <div class="custom-amount-box">
+                <span>₹</span>
+                <input type="number" id="donor-amount" placeholder="Or enter custom amount..." value="501" min="11" required />
+              </div>
+
+              <!-- Transparency Guarantee -->
+              <div class="transparency-box">
+                <h5><i class="fas fa-shield-alt"></i> Transparency & Utilization Pledge</h5>
+                <div class="transparency-list">
+                  <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 40% Idol & Pandal Setup</div>
+                  <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 35% Community Khichdi Bhog</div>
+                  <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 15% Cultural Lighting & Sound</div>
+                  <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 10% Free School Books & Slates</div>
+                </div>
+              </div>
             </div>
 
-            <!-- Custom Amount Input -->
-            <div class="custom-amount-box">
-              <span>₹</span>
-              <input type="number" id="custom-donation-amount" placeholder="Or enter custom amount..." min="10" />
-            </div>
+            <!-- Right Column: Dynamic QR Code & Payment Trigger -->
+            <div class="payment-card">
+              <h4>Instant UPI Payment & Receipt</h4>
+              <p>Scan with any UPI app on your phone or tap below to pay directly.</p>
 
-            <!-- Transparency Guarantee -->
-            <div class="transparency-box">
-              <h5><i class="fas fa-shield-alt"></i> Transparency & Utilization Pledge</h5>
-              <div class="transparency-list">
-                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 40% Idol & Pandal Setup</div>
-                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 35% Community Khichdi Bhog</div>
-                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 15% Cultural Lighting & Sound</div>
-                <div><i class="fas fa-check" style="color:var(--accent-gold)"></i> 10% Free School Books & Slates</div>
+              <div class="qr-code-wrapper">
+                <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=meranaamaditya@oksbi%26pn=Sunshine%20Puja%20Committee%26am=501%26cu=INR" alt="Dynamic UPI QR Code" />
+              </div>
+
+              <div class="current-amount-badge" id="current-amount-badge">
+                Selected Amount: ₹501
+              </div>
+
+              <!-- Primary Action Button: Pay & Generate Receipt -->
+              <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block btn-pay-receipt">
+                <i class="fas fa-mobile-alt"></i> Pay via UPI & Receive Official e-Receipt
+              </button>
+
+              <!-- Copy UPI ID Button -->
+              <button type="button" id="btn-copy-upi" class="upi-copy-btn">
+                <i class="far fa-copy"></i> Copy UPI ID: <strong>meranaamaditya@oksbi</strong>
+              </button>
+
+              <!-- Security & Instant Receipt Delivery Badges -->
+              <div class="pay-trust-badges">
+                <div class="ptb-item"><i class="fas fa-shield-alt"></i> Official Committee UPI (meranaamaditya@oksbi)</div>
+                <div class="ptb-item"><i class="fas fa-file-pdf"></i> Official PDF e-Receipt sent to your Email</div>
+                <div class="ptb-item"><i class="fas fa-bolt"></i> Real-time Google Sheet Accounting Record</div>
+              </div>
+
+              <!-- Accepted UPI Apps Logos -->
+              <div class="upi-accepted-apps">
+                <i class="fab fa-google-pay" title="Google Pay"></i>
+                <i class="fas fa-wallet" title="PhonePe / Paytm"></i>
+                <i class="fas fa-university" title="BHIM / All Banks"></i>
               </div>
             </div>
           </div>
-
-          <!-- Dynamic QR Code & Payment Card -->
-          <div class="payment-card">
-            <h4>Instant UPI Payment</h4>
-            <p>Scan with any UPI app on your phone or tap below to pay directly.</p>
-
-            <div class="qr-code-wrapper">
-              <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=meranaamaditya@oksbi%26pn=Sunshine%20Puja%20Committee%26am=501%26cu=INR" alt="Dynamic UPI QR Code" />
-            </div>
-
-            <div class="current-amount-badge" id="current-amount-badge">
-              Selected Amount: ₹501
-            </div>
-
-            <!-- Mobile Deep Link Button -->
-            <a id="btn-open-upi-app" href="upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&am=501&cu=INR" class="btn-open-upi">
-              <i class="fas fa-mobile-alt"></i> Pay via UPI App (GPay / PhonePe / Paytm)
-            </a>
-
-            <!-- Copy UPI ID Button -->
-            <button id="btn-copy-upi" class="upi-copy-btn">
-              <i class="far fa-copy"></i> Copy UPI ID: <strong>meranaamaditya@oksbi</strong>
-            </button>
-
-            <!-- Accepted UPI Apps Logos -->
-            <div class="upi-accepted-apps">
-              <i class="fab fa-google-pay" title="Google Pay"></i>
-              <i class="fas fa-wallet" title="PhonePe / Paytm"></i>
-              <i class="fas fa-university" title="BHIM / All Banks"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Daan e-Receipt Generator Card -->
-        <div class="daan-receipt-cta-card">
-          <div class="receipt-cta-content">
-            <div class="receipt-cta-icon">
-              <i class="fas fa-certificate"></i>
-            </div>
-            <div class="receipt-cta-text">
-              <h4>Instant Digital Daan e-Receipt (दान रसीद)</h4>
-              <p>Made a contribution? Generate & download your official committee-certified e-receipt with verified digital seal, serial number, and personalized blessings.</p>
-            </div>
-          </div>
-          <button id="btn-open-receipt-modal" class="btn-primary-gold btn-receipt-launch">
-            <i class="fas fa-file-invoice-dollar"></i> Generate Official e-Receipt
-          </button>
-        </div>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================================
-       OFFICIAL DAAN E-RECEIPT MODAL (दान रसीद)
+       OFFICIAL HERITAGE DAAN E-RECEIPT MODAL (शाही धरोहर रसीद)
        ========================================================================== -->
   <div id="daan-receipt-modal" class="daan-receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
     <div class="receipt-modal-backdrop" id="receipt-modal-backdrop"></div>
     <div class="receipt-modal-dialog">
       <button class="receipt-modal-close" id="btn-close-receipt-modal" aria-label="Close Daan Receipt Modal">&times;</button>
       
-      <!-- Step 1: Input Details -->
-      <div id="receipt-form-step" class="receipt-step active">
-        <div class="receipt-modal-header">
-          <span class="receipt-badge"><i class="fas fa-om"></i> Sacred Offering Record</span>
-          <h3 id="receiptModalTitle">Generate Digital Daan Receipt</h3>
-          <p>Enter your details below to generate your official committee-certified e-receipt with digital seal.</p>
-        </div>
-
-        <form id="daan-receipt-form" class="daan-receipt-form" onsubmit="return false;">
-          <div class="form-row">
-            <div class="form-group flex-2">
-              <label for="donor-name"><i class="fas fa-user"></i> Devotee / Contributor Name <span class="required">*</span></label>
-              <input type="text" id="donor-name" placeholder="e.g., Shri Rajesh Kumar Sharma & Family" required maxlength="60" />
-            </div>
-
-            <div class="form-group flex-1">
-              <label for="donor-phone"><i class="fas fa-phone-alt"></i> Contact / WhatsApp <span class="required">*</span></label>
-              <input type="tel" id="donor-phone" placeholder="e.g., 9876543210" required maxlength="15" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group flex-1">
-              <label for="donor-email"><i class="fas fa-envelope"></i> Email Address <span class="optional-hint">(for receipt copy in inbox)</span></label>
-              <input type="email" id="donor-email" placeholder="e.g., devotee@gmail.com" maxlength="80" />
-            </div>
-
-            <div class="form-group flex-2">
-              <label for="donor-address"><i class="fas fa-home"></i> House / Flat Address & Colony <span class="required">*</span></label>
-              <input type="text" id="donor-address" placeholder="e.g., Flat 302, Sunshine Enclave, Dimna, Jamshedpur" required maxlength="100" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="donor-amount"><i class="fas fa-rupee-sign"></i> Amount Contributed (₹) <span class="required">*</span></label>
-              <div class="form-amount-chips" id="form-amount-chips">
-                <button type="button" class="form-amount-chip" data-amt="101">₹101</button>
-                <button type="button" class="form-amount-chip" data-amt="251">₹251</button>
-                <button type="button" class="form-amount-chip active" data-amt="501">₹501</button>
-                <button type="button" class="form-amount-chip" data-amt="1101">₹1,101</button>
-                <button type="button" class="form-amount-chip" data-amt="2101">₹2,101</button>
-                <button type="button" class="form-amount-chip" data-amt="5101">₹5,101</button>
-              </div>
-              <input type="number" id="donor-amount" placeholder="e.g., 501" value="501" min="11" required />
-            </div>
-
-            <div class="form-group">
-              <label for="donor-sewa"><i class="fas fa-hand-holding-heart"></i> Sewa / Cause</label>
-              <select id="donor-sewa">
-                <option value="Community Khichdi Mahaprasad & Bhog">Community Khichdi Mahaprasad & Bhog</option>
-                <option value="Vidya Kits & Student Education Fund">Vidya Kits & Student Education Fund</option>
-                <option value="Maa Saraswati Pratima & Sanctum Sponsor">Maa Saraswati Pratima & Sanctum Sponsor</option>
-                <option value="Pushpanjali & Maha Anjali Sankalpa">Pushpanjali & Maha Anjali Sankalpa</option>
-                <option value="Cultural Sandhya & Illumination Patron">Cultural Sandhya & Illumination Patron</option>
-                <option value="General Festival Organization Fund">General Festival Organization Fund</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Template Selector Radio Group -->
-          <div class="template-selector-group">
-            <label class="template-selector-title"><i class="fas fa-palette"></i> Official Receipt Design Template:</label>
-            <div class="template-options-grid">
-              <label class="template-option-card active" data-tpl="heritage">
-                <input type="radio" name="receipt-template" value="heritage" checked />
-                <span class="tpl-icon">🏛️</span>
-                <div class="tpl-info">
-                  <strong>Heritage Parchment</strong>
-                  <small>शाही धरोहर • Official Committee Final Choice</small>
-                </div>
-                <span class="tpl-badge-popular">FINALISED</span>
-              </label>
-
-              <label class="template-option-card" data-tpl="modern">
-                <input type="radio" name="receipt-template" value="modern" />
-                <span class="tpl-icon">🌟</span>
-                <div class="tpl-info">
-                  <strong>Modern Luxury Medal</strong>
-                  <small>आधुनिक पदक • 3D Seal & Split Dossier</small>
-                </div>
-              </label>
-
-              <label class="template-option-card" data-tpl="scroll">
-                <input type="radio" name="receipt-template" value="scroll" />
-                <span class="tpl-icon">📜</span>
-                <div class="tpl-info">
-                  <strong>Royal Temple Scroll</strong>
-                  <small>शाही प्रशस्ति पत्र • Sacred Trust Deed</small>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="receipt-form-actions">
-            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block">
-              <i class="fas fa-mobile-alt"></i> Pay via UPI & Generate Official Receipt
-            </button>
-            <div class="secure-trust-badge">
-              <i class="fas fa-shield-alt"></i> Official Committee UPI • 100% Secure • Instant e-Receipt
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Step 2: Live Receipt View & Download -->
-      <div id="receipt-view-step" class="receipt-step">
-
-        <!-- Live Style Switcher Toolbar -->
-        <div class="receipt-style-toolbar">
-          <span class="rst-label"><i class="fas fa-sliders-h"></i> Receipt Style:</span>
-          <div class="rst-buttons">
-            <button type="button" class="btn-rst-switch active" data-tpl="heritage">🏛️ Heritage (Finalised)</button>
-            <button type="button" class="btn-rst-switch" data-tpl="modern">🌟 Modern Luxury</button>
-            <button type="button" class="btn-rst-switch" data-tpl="scroll">📜 Royal Scroll</button>
-          </div>
+      <!-- Live Heritage Receipt View & Download -->
+      <div id="receipt-view-step" class="receipt-step active">
+        <div class="receipt-modal-header" style="text-align: center; margin-bottom: 14px;">
+          <span class="receipt-badge"><i class="fas fa-om"></i> Official Committee Verified Record</span>
+          <h3 id="receiptModalTitle" style="color: var(--primary-maroon); margin-top: 6px;">Maa Saraswati Daan e-Receipt</h3>
         </div>
 
         <div class="receipt-preview-wrapper" id="receipt-preview-wrapper">
-          <!-- Optional Email Confirmation Notice -->
+          <!-- Email & PDF Confirmation Notice -->
           <div id="cert-email-sent-badge" class="cert-email-sent-badge" style="display: none;">
-            <i class="fas fa-paper-plane"></i> Official e-Receipt copy dispatched to: <strong id="cert-sent-email-addr"></strong>
+            <i class="fas fa-envelope-open-text"></i> Official e-Receipt & PDF copy dispatched to: <strong id="cert-sent-email-addr"></strong>
           </div>
 
-          <!-- The visual certificate with theme classes (Default Template 1: Heritage) -->
+          <!-- The visual certificate (Official Heritage Parchment Template) -->
           <div class="sacred-certificate theme-heritage" id="sacred-certificate">
             <div class="cert-border-outer">
               <div class="cert-border-inner">

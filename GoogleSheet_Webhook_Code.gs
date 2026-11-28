@@ -1,19 +1,22 @@
 /**
  * ============================================================================
- * SUNSHINE ENCLAVE SARASWATI PUJA COMMITTEE - DAAN RECEIPT & AUTO-EMAIL DISPATCH
+ * SUNSHINE ENCLAVE SARASWATI PUJA COMMITTEE - DAAN RECEIPT & AUTO-PDF DISPATCH
  * ============================================================================
  * 
  * 1-MINUTE UPDATE INSTRUCTIONS:
  * 1. Open your Google Sheet ("Saraswati Puja 2027 Daan Records").
  * 2. In Google Sheets menu, click "Extensions" > "Apps Script".
  * 3. Select all existing code (Ctrl + A), delete it, and paste this entire code.
- * 4. Click the blue "Deploy" button (top right) > "Manage deployments".
- * 5. Click the Edit (pencil) icon next to your Active Web App deployment.
- * 6. Under "Version", choose "New version".
- * 7. Click "Deploy". (Authorize access if prompted by Google).
+ * 4. In the top toolbar, select "testEmailAndAuthorize" from the dropdown.
+ * 5. Click "Run (▶)".
+ *    - Google will prompt "Authorization required" -> Click "Review permissions"
+ *    - Choose your Google account -> Click "Advanced" -> "Go to Untitled project (unsafe)" -> "Allow"
+ * 6. Click the blue "Deploy" button (top right) > "Manage deployments".
+ * 7. Click the Edit (pencil) icon next to your Active Web App deployment.
+ * 8. Under "Version", choose "New version" and click "Deploy".
  * 
- * Done! Devotees will now receive their official Royal Heritage e-Receipt 
- * directly in their Email Inbox automatically upon payment!
+ * Done! Every devotee will now automatically receive their official
+ * Heritage Parchment e-Receipt with an attached downloadable PDF in their Inbox!
  */
 
 function doPost(e) {
@@ -41,7 +44,6 @@ function doPost(e) {
       ];
       sheet.appendRow(headers);
 
-      // Style header row with Royal Maroon & Gold
       var headerRange = sheet.getRange(1, 1, 1, headers.length);
       headerRange.setBackground("#7A0A10");
       headerRange.setFontColor("#FFFFFF");
@@ -50,10 +52,9 @@ function doPost(e) {
       headerRange.setHorizontalAlignment("center");
       sheet.setFrozenRows(1);
     } else {
-      // Backward Compatibility: ensure "Email Address" column exists in Row 1
+      // Ensure "Email Address" column exists in Row 1
       var currentHeaders = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
       if (currentHeaders.indexOf("Email Address") === -1) {
-        // Insert after Column 4 (Contact / Mobile)
         sheet.insertColumnAfter(4);
         sheet.getRange(1, 5).setValue("Email Address")
           .setBackground("#7A0A10")
@@ -77,7 +78,7 @@ function doPost(e) {
     var amount = Number(data.amount) || 0;
     var amountWords = data.amountWords || "";
     var sewa = data.sewa || "General Puja Sewa";
-    var utr = data.utr || "VERIFIED UPI";
+    var utr = data.utr || "VERIFIED SEWA CONTRIBUTION";
     var status = data.status || "Success";
 
     // 3. Append donation row into Google Sheet
@@ -99,12 +100,12 @@ function doPost(e) {
     var lastRow = sheet.getLastRow();
     sheet.getRange(lastRow, 7).setNumberFormat("₹#,##0");
 
-    // 4. Send Official e-Receipt to Devotee's Email Inbox
+    // 4. Send Official e-Receipt & PDF Attachment to Devotee's Email Inbox
     var emailSent = false;
     var emailError = "";
     if (email && email.indexOf("@") !== -1 && email.indexOf(".") !== -1) {
       try {
-        sendReceiptEmail({
+        sendReceiptEmailWithPdf({
           receiptNo: receiptNo,
           devoteeName: devoteeName,
           email: email,
@@ -114,12 +115,13 @@ function doPost(e) {
           amountWords: amountWords,
           sewa: sewa,
           timestamp: timestamp,
+          dateText: timestamp.split(" ")[0],
           utr: utr
         });
         emailSent = true;
       } catch (mailErr) {
         emailError = mailErr.toString();
-        Logger.log("Email dispatch notice: " + mailErr.toString());
+        Logger.log("Email/PDF dispatch notice: " + mailErr.toString());
       }
     }
 
@@ -145,22 +147,294 @@ function doPost(e) {
 
 function doGet(e) {
   return ContentService
-    .createTextOutput("🌸 Sunshine Enclave Saraswati Puja Committee - Daan Logging & Email Webhook is Active!")
+    .createTextOutput("🌸 Sunshine Enclave Saraswati Puja Committee - Daan Logging & PDF Dispatch Webhook is Active!")
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
 /**
- * Dispatches a sacred Royal Maroon & Temple Gold e-Receipt email to the devotee
+ * Builds the official Heritage Parchment PDF and dispatches it via email
  */
-function sendReceiptEmail(data) {
+function sendReceiptEmailWithPdf(data) {
   var subject = "🌸 Official Daan Receipt [" + data.receiptNo + "] - Sunshine Enclave Saraswati Puja Committee";
   
-  var htmlBody = `
+  // 1. Generate Heritage Parchment PDF Blob (Landscape A4 matching official template)
+  var pdfHtml = `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+    }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: #FFFDF8;
+      margin: 0;
+      padding: 0;
+      color: #1F1515;
+    }
+    .cert-outer {
+      border: 3.5px solid #D4AF37;
+      padding: 6px;
+      background: #FFFDF8;
+      border-radius: 4px;
+    }
+    .cert-inner {
+      border: 1.5px solid #7A0A10;
+      padding: 16px 24px;
+      position: relative;
+    }
+    .header-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    .logo-cell {
+      width: 85px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .title-cell {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .om-title {
+      font-size: 13px;
+      color: #7A0A10;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .org-title {
+      font-size: 21px;
+      color: #7A0A10;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 2px;
+    }
+    .org-sub {
+      font-size: 10.5px;
+      color: #5C4B4B;
+      margin-bottom: 6px;
+    }
+    .pill-badge {
+      display: inline-block;
+      background: #7A0A10;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      padding: 3px 18px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+    .meta-bar {
+      width: 100%;
+      background: #FDF9EE;
+      border: 1px solid #EEDBB2;
+      border-radius: 6px;
+      padding: 6px 14px;
+      margin: 8px 0 10px;
+      border-collapse: collapse;
+    }
+    .meta-bar td {
+      font-size: 11px;
+      font-weight: bold;
+      color: #7A0A10;
+    }
+    .praise-line {
+      text-align: center;
+      font-size: 11.5px;
+      font-style: italic;
+      color: #5C4B4B;
+      margin: 6px 0 4px;
+    }
+    .donor-name-box {
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .donor-name {
+      font-size: 23px;
+      color: #7A0A10;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #D4AF37;
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+    .donor-address {
+      text-align: center;
+      font-size: 11px;
+      color: #5C4B4B;
+      margin-bottom: 10px;
+    }
+    .details-tbl {
+      width: 100%;
+      background: #FFFDF9;
+      border: 1.5px solid #EEDBB2;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+    .details-tbl td {
+      padding: 5px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid #F4EAD3;
+    }
+    .details-tbl tr:last-child td {
+      border-bottom: none;
+    }
+    .lbl {
+      color: #5C4B4B;
+      font-weight: bold;
+      width: 30%;
+    }
+    .val {
+      color: #1F1515;
+    }
+    .amt-num {
+      font-size: 19px;
+      font-weight: bold;
+      color: #7A0A10;
+    }
+    .shloka-box {
+      background: #FDF9EE;
+      border: 1px dashed #D4AF37;
+      border-radius: 6px;
+      padding: 6px 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      color: #7A0A10;
+      margin-bottom: 12px;
+    }
+    .footer-tbl {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .seal-circle {
+      display: inline-block;
+      border: 2px dashed #7A0A10;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      text-align: center;
+      padding-top: 8px;
+      box-sizing: border-box;
+      color: #7A0A10;
+      font-size: 8.5px;
+      font-weight: bold;
+      line-height: 1.25;
+    }
+    .sign-line {
+      width: 170px;
+      border-top: 1.5px solid #7A0A10;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+    .sign-title {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #7A0A10;
+    }
+    .sign-sub {
+      font-size: 9.5px;
+      color: #5C4B4B;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="cert-outer">
+    <div class="cert-inner">
+      <table class="header-tbl">
+        <tr>
+          <td class="logo-cell">
+            <img src="https://sarthak1-pixel.github.io/sunshine-saraswati-puja-commitee/logo.png" width="70" height="70" style="border-radius: 50%; border: 2px solid #D4AF37;" />
+          </td>
+          <td class="title-cell">
+            <div class="om-title">॥ श्री सरस्वत्यै नमः ॥</div>
+            <div class="org-title">SUNSHINE ENCLAVE SARASWATI PUJA COMMITTEE</div>
+            <div class="org-sub">Dimna, Mango, Jamshedpur, Jharkhand • Regd. Estd. 2011</div>
+            <div><span class="pill-badge">दान व सहयोग पावती • DAAN E-RECEIPT</span></div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="meta-bar">
+        <tr>
+          <td align="left">Receipt No: ${data.receiptNo}</td>
+          <td align="right">Issue Date: ${data.dateText || data.timestamp}</td>
+        </tr>
+      </table>
+
+      <div class="praise-line">This is to gratefully acknowledge with divine blessings of Maa Saraswati the sacred contribution received from:</div>
+      <div class="donor-name-box">
+        <div class="donor-name">SHRI / SMT. ${data.devoteeName.toUpperCase()}</div>
+      </div>
+      <div class="donor-address">Resident of ${data.address} • Contact: ${data.phone}</div>
+
+      <table class="details-tbl">
+        <tr>
+          <td class="lbl">Sum of Contribution:</td>
+          <td class="val amt-num">₹${Number(data.amount).toLocaleString('en-IN')}/-</td>
+        </tr>
+        <tr>
+          <td class="lbl">Amount in Words:</td>
+          <td class="val" style="font-style: italic;">${data.amountWords}</td>
+        </tr>
+        <tr>
+          <td class="lbl">Sacred Sewa Allocated:</td>
+          <td class="val" style="font-weight: bold; color: #7A0A10;">${data.sewa}</td>
+        </tr>
+        <tr>
+          <td class="lbl">Payment Reference / UTR:</td>
+          <td class="val" style="font-family: monospace; font-size: 11px;">${data.utr}</td>
+        </tr>
+      </table>
+
+      <div class="shloka-box">
+        विद्या ददाति विनयं विनयाद् याति पात्रताम् | पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥
+      </div>
+
+      <table class="footer-tbl">
+        <tr>
+          <td align="left" width="50%" valign="bottom">
+            <div class="seal-circle">
+              ॐ<br>OFFICIAL SEAL<br><strong>SESPC 2027</strong><br>★ VERIFIED ★
+            </div>
+          </td>
+          <td align="right" width="50%" valign="bottom">
+            <div class="sign-line"></div><br>
+            <span class="sign-title">Authorized Signatory</span><br>
+            <span class="sign-sub">President / General Secretary<br>Sunshine Enclave Puja Committee, Dimna</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
+`;
+
+  var pdfBlob = Utilities.newBlob(pdfHtml, "text/html", "receipt.html")
+                         .getAs("application/pdf")
+                         .setName("Daan_Receipt_" + data.receiptNo + ".pdf");
+
+  // 2. Email Body (Rich HTML email with PDF download note)
+  var emailHtml = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
   <title>Official Daan Receipt</title>
 </head>
 <body style="margin: 0; padding: 24px 12px; background-color: #F8F5EE; font-family: 'Georgia', serif, -apple-system, sans-serif; color: #2C1810;">
@@ -180,6 +454,13 @@ function sendReceiptEmail(data) {
         <div style="display: inline-block; margin-top: 12px; background: rgba(212,175,55,0.25); border: 1px solid #D4AF37; border-radius: 20px; padding: 5px 18px; color: #FFFDF9; font-size: 11px; font-family: sans-serif; font-weight: bold; letter-spacing: 1px;">
           OFFICIAL DIGITAL DAAN RECEIPT • दान रसीद
         </div>
+      </td>
+    </tr>
+
+    <!-- PDF Attachment Callout Banner -->
+    <tr>
+      <td style="background-color: #ECFDF5; border-bottom: 1px solid #A7F3D0; padding: 12px 20px; text-align: center; color: #065F46; font-size: 13px; font-family: sans-serif; font-weight: bold;">
+        📎 Official Printable PDF Receipt is attached to this email ("Daan_Receipt_${data.receiptNo}.pdf")
       </td>
     </tr>
 
@@ -289,28 +570,23 @@ function sendReceiptEmail(data) {
 </html>
 `;
 
+  // 3. Dispatch Email with Attached PDF
   MailApp.sendEmail({
     to: data.email,
     subject: subject,
-    htmlBody: htmlBody,
-    name: "Sunshine Enclave Saraswati Puja Committee"
+    htmlBody: emailHtml,
+    name: "Sunshine Enclave Saraswati Puja Committee",
+    attachments: [pdfBlob]
   });
 }
 
 /**
- * ============================================================================
  * ONE-CLICK AUTHORIZATION & INBOX TEST FUNCTION
- * ============================================================================
- * Instructions:
- * 1. In the Apps Script toolbar at the top, select "testEmailAndAuthorize"
- * 2. Click "Run (▶)"
- * 3. A popup will say "Authorization required" -> Click "Review permissions"
- * 4. Choose your Google account -> Click "Advanced" -> "Go to Untitled project (unsafe)" -> "Allow"
- * 5. Check your Gmail inbox - a beautiful test e-Receipt will arrive immediately!
+ * In Apps Script toolbar, select "testEmailAndAuthorize" and click "Run (▶)"!
  */
 function testEmailAndAuthorize() {
   var myEmail = Session.getEffectiveUser().getEmail() || Session.getActiveUser().getEmail();
-  sendReceiptEmail({
+  sendReceiptEmailWithPdf({
     receiptNo: "SESPC-2027-TEST-AUTH",
     devoteeName: "Shri Test Devotee",
     email: myEmail,
@@ -320,7 +596,8 @@ function testEmailAndAuthorize() {
     amountWords: "Rupees Five Hundred and One Only",
     sewa: "Community Khichdi Mahaprasad & Bhog",
     timestamp: Utilities.formatDate(new Date(), "Asia/Kolkata", "dd-MMM-yyyy HH:mm:ss"),
+    dateText: Utilities.formatDate(new Date(), "Asia/Kolkata", "dd-MMM-yyyy"),
     utr: "LIVE-TEST-AUTH"
   });
-  Logger.log("🌸 Test e-Receipt email successfully sent to: " + myEmail);
+  Logger.log("🌸 Test e-Receipt with PDF successfully sent to: " + myEmail);
 }
