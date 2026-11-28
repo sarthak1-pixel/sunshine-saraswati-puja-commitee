@@ -2985,6 +2985,14 @@ footer {
   color: #DC2626;
 }
 
+.daan-receipt-form .optional-hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #64748B;
+  font-style: italic;
+  margin-left: 4px;
+}
+
 .daan-receipt-form input,
 .daan-receipt-form select {
   width: 100%;
@@ -3233,6 +3241,27 @@ footer {
    ========================================================================== */
 .receipt-preview-wrapper {
   margin-bottom: 24px;
+}
+
+.cert-email-sent-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  color: #065F46;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.cert-email-sent-badge i {
+  color: #10B981;
+  font-size: 1.1rem;
 }
 
 .sacred-certificate {

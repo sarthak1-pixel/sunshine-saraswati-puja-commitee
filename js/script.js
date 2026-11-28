@@ -686,6 +686,7 @@ function logDonationToGoogleSheet(data) {
     receiptNo: data.receiptNo,
     name: data.name,
     phone: data.phone,
+    email: data.email || '',
     address: data.address,
     amount: data.amount,
     amountWords: data.amountWords,
@@ -715,6 +716,7 @@ function initDaanReceipt() {
 
   const donorNameInput = document.getElementById('donor-name');
   const donorPhoneInput = document.getElementById('donor-phone');
+  const donorEmailInput = document.getElementById('donor-email');
   const donorAddressInput = document.getElementById('donor-address');
   const donorAmountInput = document.getElementById('donor-amount');
   const donorSewaSelect = document.getElementById('donor-sewa');
@@ -737,12 +739,16 @@ function initDaanReceipt() {
   const certDateText = document.getElementById('cert-date-text');
   const certDonorName = document.getElementById('cert-donor-name');
   const certDonorPhone = document.getElementById('cert-donor-phone');
+  const certDonorEmail = document.getElementById('cert-donor-email');
+  const certEmailRow = document.getElementById('cert-email-row');
   const certDonorAddress = document.getElementById('cert-donor-address');
   const certAmountNum = document.getElementById('cert-amount-num');
   const certAmountWords = document.getElementById('cert-amount-words');
   const certSewaName = document.getElementById('cert-sewa-name');
   const certUtrVal = document.getElementById('cert-utr-val');
   const certUtrRow = document.getElementById('cert-utr-row');
+  const certEmailSentBadge = document.getElementById('cert-email-sent-badge');
+  const certSentEmailAddr = document.getElementById('cert-sent-email-addr');
 
   let currentReceiptData = null;
   let activeTemplate = 'heritage'; // Finalised Official Committee Template (Template 1)
@@ -839,6 +845,7 @@ function initDaanReceipt() {
       e.preventDefault();
       const name = donorNameInput ? donorNameInput.value.trim() : '';
       const phone = donorPhoneInput ? donorPhoneInput.value.trim() : '';
+      const email = donorEmailInput ? donorEmailInput.value.trim() : '';
       const address = donorAddressInput ? donorAddressInput.value.trim() : '';
       const amount = donorAmountInput ? parseInt(donorAmountInput.value, 10) : 501;
       const sewa = donorSewaSelect ? donorSewaSelect.value : 'General Puja Sewa';
@@ -884,6 +891,7 @@ function initDaanReceipt() {
       currentReceiptData = {
         name,
         phone,
+        email,
         address,
         amount,
         amountWords,
@@ -911,6 +919,17 @@ function initDaanReceipt() {
       if (certUtrVal) certUtrVal.innerText = txnRef;
       if (certUtrRow) certUtrRow.style.display = 'flex';
 
+      // Email receipt status
+      if (email) {
+        if (certDonorEmail) certDonorEmail.innerText = email;
+        if (certEmailRow) certEmailRow.style.display = 'flex';
+        if (certSentEmailAddr) certSentEmailAddr.innerText = email;
+        if (certEmailSentBadge) certEmailSentBadge.style.display = 'flex';
+      } else {
+        if (certEmailRow) certEmailRow.style.display = 'none';
+        if (certEmailSentBadge) certEmailSentBadge.style.display = 'none';
+      }
+
       // Apply selected template class (Default: Template 1 Heritage)
       if (certContainer) {
         certContainer.className = 'sacred-certificate theme-' + activeTemplate;
@@ -927,7 +946,11 @@ function initDaanReceipt() {
         viewStep.classList.add('active');
       }
 
-      showToast('Opening UPI Payment & Recording Official e-Receipt! 🙏✨');
+      if (email) {
+        showToast('Opening UPI Payment & Dispatching e-Receipt to your Email! ✉️🙏');
+      } else {
+        showToast('Opening UPI Payment & Recording Official e-Receipt! 🙏✨');
+      }
 
       // Launch UPI on mobile immediately
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
