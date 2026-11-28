@@ -650,45 +650,92 @@
         </div>
 
         <form id="daan-receipt-form" class="daan-receipt-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="donor-name"><i class="fas fa-user"></i> Devotee / Contributor Name <span class="required">*</span></label>
+              <input type="text" id="donor-name" placeholder="e.g., Shri Rajesh Kumar Sharma & Family" required maxlength="60" />
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="donor-phone"><i class="fas fa-phone-alt"></i> Contact / WhatsApp <span class="required">*</span></label>
+              <input type="tel" id="donor-phone" placeholder="e.g., 9876543210" required maxlength="15" />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="donor-name"><i class="fas fa-user"></i> Devotee / Contributor Name <span class="required">*</span></label>
-            <input type="text" id="donor-name" placeholder="e.g., Rajesh Sharma & Family" required maxlength="60" />
+            <label for="donor-address"><i class="fas fa-home"></i> House / Flat Address & Colony <span class="required">*</span></label>
+            <input type="text" id="donor-address" placeholder="e.g., Flat 302, Sunshine Enclave, Dimna, Jamshedpur" required maxlength="100" />
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="donor-amount"><i class="fas fa-rupee-sign"></i> Amount Contributed (₹) <span class="required">*</span></label>
-              <input type="number" id="donor-amount" placeholder="e.g., 501" min="11" required />
+              <div class="form-amount-chips" id="form-amount-chips">
+                <button type="button" class="form-amount-chip" data-amt="101">₹101</button>
+                <button type="button" class="form-amount-chip" data-amt="251">₹251</button>
+                <button type="button" class="form-amount-chip active" data-amt="501">₹501</button>
+                <button type="button" class="form-amount-chip" data-amt="1101">₹1,101</button>
+                <button type="button" class="form-amount-chip" data-amt="2101">₹2,101</button>
+                <button type="button" class="form-amount-chip" data-amt="5101">₹5,101</button>
+              </div>
+              <input type="number" id="donor-amount" placeholder="e.g., 501" value="501" min="11" required />
             </div>
 
             <div class="form-group">
               <label for="donor-sewa"><i class="fas fa-hand-holding-heart"></i> Sewa / Cause</label>
               <select id="donor-sewa">
-                <option value="Community Khichdi Mahaprasad & Bhog">Mahaprasad & Bhog Sewa</option>
-                <option value="Saraswati Puja Sanctum & Idol Sponsor">Maa Pratima & Sanctum Sponsor</option>
-                <option value="Vidya Kits & Student Education Fund">Vidya Kits & Education Fund</option>
-                <option value="Cultural Sandhya & Lighting Patron">Cultural Sandhya & Illumination</option>
-                <option value="Pushpanjali & Maha Anjali Sankalpa">Pushpanjali & Maha Anjali</option>
-                <option value="General Festival Organization Fund">General Festival Fund</option>
+                <option value="Community Khichdi Mahaprasad & Bhog">Community Khichdi Mahaprasad & Bhog</option>
+                <option value="Vidya Kits & Student Education Fund">Vidya Kits & Student Education Fund</option>
+                <option value="Maa Saraswati Pratima & Sanctum Sponsor">Maa Saraswati Pratima & Sanctum Sponsor</option>
+                <option value="Pushpanjali & Maha Anjali Sankalpa">Pushpanjali & Maha Anjali Sankalpa</option>
+                <option value="Cultural Sandhya & Illumination Patron">Cultural Sandhya & Illumination Patron</option>
+                <option value="General Festival Organization Fund">General Festival Organization Fund</option>
               </select>
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="donor-utr"><i class="fas fa-receipt"></i> UPI Reference / UTR No. <small>(Optional)</small></label>
-              <input type="text" id="donor-utr" placeholder="12-digit UPI Ref ID" maxlength="30" />
-            </div>
+          <div class="form-group">
+            <label for="donor-utr"><i class="fas fa-receipt"></i> UPI Reference / UTR No. <small>(Optional / Auto-recorded upon payment)</small></label>
+            <input type="text" id="donor-utr" placeholder="12-digit UPI Ref ID (Optional)" maxlength="30" />
+          </div>
 
-            <div class="form-group">
-              <label for="donor-city"><i class="fas fa-map-marker-alt"></i> City / Colony <small>(Optional)</small></label>
-              <input type="text" id="donor-city" placeholder="e.g., Dimna, Jamshedpur" value="Dimna, Jamshedpur" maxlength="40" />
+          <!-- Template Selector Radio Group -->
+          <div class="template-selector-group">
+            <label class="template-selector-title"><i class="fas fa-palette"></i> Select Official Receipt Design Template:</label>
+            <div class="template-options-grid">
+              <label class="template-option-card" data-tpl="heritage">
+                <input type="radio" name="receipt-template" value="heritage" />
+                <span class="tpl-icon">🏛️</span>
+                <div class="tpl-info">
+                  <strong>Heritage Parchment</strong>
+                  <small>शाही धरोहर • Classic Gold Filigree</small>
+                </div>
+              </label>
+
+              <label class="template-option-card active" data-tpl="modern">
+                <input type="radio" name="receipt-template" value="modern" checked />
+                <span class="tpl-icon">🌟</span>
+                <div class="tpl-info">
+                  <strong>Modern Luxury Medal</strong>
+                  <small>आधुनिक पदक • 3D Seal & Split Dossier</small>
+                </div>
+                <span class="tpl-badge-popular">POPULAR</span>
+              </label>
+
+              <label class="template-option-card" data-tpl="scroll">
+                <input type="radio" name="receipt-template" value="scroll" />
+                <span class="tpl-icon">📜</span>
+                <div class="tpl-info">
+                  <strong>Royal Temple Scroll</strong>
+                  <small>शाही प्रशस्ति पत्र • Sacred Trust Deed</small>
+                </div>
+              </label>
             </div>
           </div>
 
           <div class="receipt-form-actions">
             <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block">
-              <i class="fas fa-certificate"></i> Generate & View e-Receipt
+              <i class="fas fa-certificate"></i> Generate & View Official Daan Receipt
             </button>
           </div>
         </form>
@@ -696,11 +743,23 @@
 
       <!-- Step 2: Live Receipt View & Download -->
       <div id="receipt-view-step" class="receipt-step">
+
+        <!-- Live Style Switcher Toolbar -->
+        <div class="receipt-style-toolbar">
+          <span class="rst-label"><i class="fas fa-sliders-h"></i> Receipt Template:</span>
+          <div class="rst-buttons">
+            <button type="button" class="btn-rst-switch" data-tpl="heritage">🏛️ Heritage</button>
+            <button type="button" class="btn-rst-switch active" data-tpl="modern">🌟 Modern Luxury</button>
+            <button type="button" class="btn-rst-switch" data-tpl="scroll">📜 Royal Scroll</button>
+          </div>
+        </div>
+
         <div class="receipt-preview-wrapper" id="receipt-preview-wrapper">
-          <!-- The visual certificate -->
-          <div class="sacred-certificate" id="sacred-certificate">
+          <!-- The visual certificate with theme classes -->
+          <div class="sacred-certificate theme-modern" id="sacred-certificate">
             <div class="cert-border-outer">
               <div class="cert-border-inner">
+
                 <!-- Header -->
                 <div class="cert-header">
                   <div class="cert-logo-wrapper">
@@ -717,7 +776,7 @@
                 <div class="cert-meta-bar">
                   <div class="cert-meta-item">
                     <span class="meta-label">Receipt No:</span>
-                    <strong id="cert-receipt-no">SESPC-2027-D4892</strong>
+                    <strong id="cert-receipt-no">SESPC-2027-D1042</strong>
                   </div>
                   <div class="cert-meta-item">
                     <span class="meta-label">Issue Date:</span>
@@ -727,14 +786,21 @@
 
                 <div class="cert-body">
                   <p class="cert-praise-text">
-                    This is to gratefully acknowledge and certify with divine blessings of Maa Saraswati the sacred contribution received from:
+                    This is to gratefully acknowledge and certify with divine blessings of Maa Saraswati the sacred offering received from:
                   </p>
-                  <div class="cert-donor-name" id="cert-donor-name">Shri Rajesh Sharma & Family</div>
-                  <div class="cert-donor-city" id="cert-donor-city">Resident of Dimna, Jamshedpur</div>
+                  <div class="cert-donor-name" id="cert-donor-name">Shri Rajesh Kumar Sharma & Family</div>
 
                   <div class="cert-details-table">
                     <div class="cert-detail-row">
-                      <span class="cd-title">Sum of Amount:</span>
+                      <span class="cd-title">Contact / Mobile:</span>
+                      <span class="cd-value" id="cert-donor-phone">+91 98765 43210</span>
+                    </div>
+                    <div class="cert-detail-row">
+                      <span class="cd-title">House Address:</span>
+                      <span class="cd-value" id="cert-donor-address">Flat 302, Sunshine Enclave, Dimna, Jamshedpur</span>
+                    </div>
+                    <div class="cert-detail-row">
+                      <span class="cd-title">Contribution Amount:</span>
                       <span class="cd-value highlight-gold" id="cert-amount-num">₹501/-</span>
                     </div>
                     <div class="cert-detail-row">
@@ -747,7 +813,7 @@
                     </div>
                     <div class="cert-detail-row" id="cert-utr-row">
                       <span class="cd-title">Transaction Ref / UTR:</span>
-                      <span class="cd-value monospace" id="cert-utr-val">UPI-REF-928374829102</span>
+                      <span class="cd-value monospace" id="cert-utr-val">UPI-SBIN-928374829102</span>
                     </div>
                   </div>
 

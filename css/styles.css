@@ -3006,6 +3006,178 @@ footer {
   box-shadow: 0 0 0 3px rgba(122, 10, 16, 0.15);
 }
 
+/* Form Quick Amount Chips */
+.form-amount-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.form-amount-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-gold);
+  background: #FFFFFF;
+  color: var(--primary-maroon);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.form-amount-chip:hover {
+  background: var(--cream-alt);
+  border-color: var(--primary-maroon);
+}
+
+.form-amount-chip.active {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  border-color: var(--primary-maroon);
+  box-shadow: 0 2px 6px rgba(122, 10, 16, 0.25);
+}
+
+/* Form Flex Helpers */
+.form-row .flex-2 { flex: 2; }
+.form-row .flex-1 { flex: 1; }
+
+/* Template Selector Group */
+.template-selector-group {
+  margin: 18px 0 10px;
+  padding: 14px;
+  background: #FCFAF6;
+  border: 1.5px dashed rgba(212, 175, 55, 0.6);
+  border-radius: var(--radius-md);
+}
+
+.template-selector-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 10px;
+}
+
+.template-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.template-option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 2px solid #E5D8B8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.template-option-card input[type="radio"] {
+  display: none;
+}
+
+.template-option-card:hover {
+  border-color: var(--accent-gold);
+  background: #FFFDF9;
+}
+
+.template-option-card.active {
+  border-color: var(--primary-maroon);
+  background: #FFFBF5;
+  box-shadow: 0 0 0 1px var(--primary-maroon), 0 4px 12px rgba(122, 10, 16, 0.12);
+}
+
+.tpl-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.tpl-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tpl-info strong {
+  font-size: 0.82rem;
+  color: var(--primary-maroon);
+  line-height: 1.2;
+}
+
+.tpl-info small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.tpl-badge-popular {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  background: #D4AF37;
+  color: #4A0307;
+  font-size: 0.58rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+/* Receipt Style Switcher Toolbar in Preview Step */
+.receipt-style-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #F6F0E4;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  margin-bottom: 14px;
+}
+
+.rst-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+}
+
+.rst-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-rst-switch {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-gold);
+  background: #FFFFFF;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-rst-switch:hover {
+  border-color: var(--primary-maroon);
+  color: var(--primary-maroon);
+}
+
+.btn-rst-switch.active {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  border-color: var(--primary-maroon);
+  box-shadow: 0 2px 6px rgba(122, 10, 16, 0.25);
+}
+
 .receipt-form-actions {
   margin-top: 24px;
 }
@@ -3030,6 +3202,54 @@ footer {
   padding: 12px;
   position: relative;
   overflow: hidden;
+}
+
+/* Template 2 Modern Luxury Enhancements */
+.sacred-certificate.theme-modern {
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(74, 3, 7, 0.18);
+  border: 2px solid #E2D3B3;
+  padding: 0;
+  background: #FFFFFF;
+}
+
+.sacred-certificate.theme-modern .cert-border-outer {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.sacred-certificate.theme-modern .cert-border-inner {
+  border: none;
+  background: transparent;
+  padding: 18px 22px;
+}
+
+.sacred-certificate.theme-modern .cert-header {
+  border-bottom: 2px solid #7A0A10;
+  padding-bottom: 12px;
+}
+
+.sacred-certificate.theme-modern .cert-main-heading {
+  background: linear-gradient(135deg, #7A0A10 0%, #4A0307 100%);
+  border: 1px solid var(--accent-gold);
+}
+
+/* Template 3 Royal Scroll Enhancements */
+.sacred-certificate.theme-scroll {
+  background: #FAF6ED;
+  border: 3px solid #7A0A10;
+}
+
+.sacred-certificate.theme-scroll .cert-border-outer {
+  border: 2px solid var(--accent-gold);
+  background: #FCF8F2;
+}
+
+.sacred-certificate.theme-scroll .cert-main-heading {
+  background: var(--accent-gold);
+  color: #4A0307;
+  font-weight: 900;
 }
 
 .cert-border-outer {
