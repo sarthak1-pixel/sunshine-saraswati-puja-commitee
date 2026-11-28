@@ -694,14 +694,6 @@
             </div>
           </div>
 
-          <div class="form-group" id="group-donor-utr">
-            <label for="donor-utr"><i class="fas fa-receipt"></i> 12-Digit Bank UPI Reference / UTR No. <span class="utr-required-flag" id="utr-required-flag" style="display:none; color:#DC2626; font-weight:bold;">* Mandatory for Prior Payments</span></label>
-            <input type="text" id="donor-utr" placeholder="e.g., 432901849201 (from your GPay / PhonePe receipt)" maxlength="30" />
-            <small class="form-hint" id="utr-hint-text" style="display:block; color:var(--text-muted); font-size:0.75rem; margin-top:3px;">
-              Auto-recorded for live payments. For past transfers, entering the 12-digit UTR is required to prevent false claims.
-            </small>
-          </div>
-
           <!-- Template Selector Radio Group -->
           <div class="template-selector-group">
             <label class="template-selector-title"><i class="fas fa-palette"></i> Official Receipt Design Template:</label>
@@ -737,12 +729,12 @@
           </div>
 
           <div class="receipt-form-actions">
-            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block" data-action="pay">
+            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block">
               <i class="fas fa-mobile-alt"></i> Pay via UPI & Generate Official Receipt
             </button>
-            <button type="button" id="btn-create-receipt-only" class="btn-outline-gold btn-block mt-2" data-action="generate">
-              <i class="fas fa-receipt"></i> Already Transferred? Just Generate e-Receipt
-            </button>
+            <div class="secure-trust-badge">
+              <i class="fas fa-shield-alt"></i> Official Committee UPI • 100% Secure • Instant e-Receipt
+            </div>
           </div>
         </form>
       </div>

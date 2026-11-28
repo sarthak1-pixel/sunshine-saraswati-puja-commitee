@@ -3212,6 +3212,22 @@ footer {
   margin-top: 10px;
 }
 
+.secure-trust-badge {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.secure-trust-badge i {
+  color: var(--accent-gold);
+}
+
 /* ==========================================================================
    SACRED DIGITAL CERTIFICATE STYLING (THE ACTUAL E-RECEIPT)
    ========================================================================== */

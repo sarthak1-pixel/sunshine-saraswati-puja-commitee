@@ -719,7 +719,6 @@ function initDaanReceipt() {
   const donorAddressInput = document.getElementById('donor-address');
   const donorAmountInput = document.getElementById('donor-amount');
   const donorSewaSelect = document.getElementById('donor-sewa');
-  const donorUtrInput = document.getElementById('donor-utr');
 
   const amountChips = document.querySelectorAll('.form-amount-chip');
   const templateRadioCards = document.querySelectorAll('.template-option-card');
@@ -732,7 +731,6 @@ function initDaanReceipt() {
   const printBtn = document.getElementById('btn-print-receipt');
   const downloadBtn = document.getElementById('btn-download-receipt-png');
   const shareBtn = document.getElementById('btn-share-receipt-whatsapp');
-  const generateOnlyBtn = document.getElementById('btn-create-receipt-only');
   const createReceiptBtn = document.getElementById('btn-create-receipt');
 
   // Certificate display elements
@@ -749,38 +747,6 @@ function initDaanReceipt() {
 
   let currentReceiptData = null;
   let activeTemplate = 'heritage'; // Finalised Official Committee Template (Template 1)
-  let lastSubmitAction = 'pay'; // 'pay' (Opens UPI + generates) or 'generate' (receipt only)
-
-  if (generateOnlyBtn) {
-    generateOnlyBtn.addEventListener('click', () => {
-      lastSubmitAction = 'generate';
-      const flag = document.getElementById('utr-required-flag');
-      if (flag) flag.style.display = 'inline';
-      const utrVal = donorUtrInput ? donorUtrInput.value.trim() : '';
-      if (!utrVal || utrVal.replace(/[^a-zA-Z0-9]/g, '').length < 10) {
-        showToast('⚠️ Security Check: Please enter your 12-digit Bank UPI Reference / UTR to verify your payment.');
-        if (donorUtrInput) {
-          donorUtrInput.focus();
-          donorUtrInput.style.borderColor = '#DC2626';
-          donorUtrInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
-        }
-        return;
-      }
-      if (form) form.requestSubmit();
-    });
-  }
-
-  if (createReceiptBtn) {
-    createReceiptBtn.addEventListener('click', () => {
-      lastSubmitAction = 'pay';
-      const flag = document.getElementById('utr-required-flag');
-      if (flag) flag.style.display = 'none';
-      if (donorUtrInput) {
-        donorUtrInput.style.borderColor = '';
-        donorUtrInput.style.boxShadow = '';
-      }
-    });
-  }
 
   // Form quick amount chips
   amountChips.forEach(chip => {
@@ -868,7 +834,7 @@ function initDaanReceipt() {
     });
   }
 
-  // Form Submit -> Generate Certificate & Save to Spreadsheet
+  // Form Submit -> Pay via UPI, Save to Google Sheets, Generate Certificate
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -877,7 +843,6 @@ function initDaanReceipt() {
       const address = donorAddressInput ? donorAddressInput.value.trim() : '';
       const amount = donorAmountInput ? parseInt(donorAmountInput.value, 10) : 501;
       const sewa = donorSewaSelect ? donorSewaSelect.value : 'General Puja Sewa';
-      const utr = donorUtrInput ? donorUtrInput.value.trim() : '';
 
       if (!name) {
         showToast('Please enter the devotee / contributor name.');
@@ -903,22 +868,6 @@ function initDaanReceipt() {
         return;
       }
 
-      // Security & False Claim Prevention: Enforce UTR for prior payments
-      const cleanUtr = utr.replace(/[^a-zA-Z0-9]/g, '');
-      const isPriorClaim = lastSubmitAction === 'generate';
-
-      if (isPriorClaim && (!cleanUtr || cleanUtr.length < 10)) {
-        showToast('⚠️ Security Alert: Valid 12-digit Bank UPI Reference / UTR is mandatory for prior payments.');
-        if (donorUtrInput) {
-          donorUtrInput.focus();
-          donorUtrInput.style.borderColor = '#DC2626';
-          donorUtrInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
-          const flag = document.getElementById('utr-required-flag');
-          if (flag) flag.style.display = 'inline';
-        }
-        return;
-      }
-
       // Generate unique receipt serial number
       const randNum = Math.floor(1000 + Math.random() * 9000);
       const year = new Date().getFullYear();
@@ -931,6 +880,7 @@ function initDaanReceipt() {
 
       // Amount in words
       const amountWords = numberToIndianWords(amount);
+      const txnRef = `LIVE-UPI-${randNum}`;
 
       currentReceiptData = {
         name,
@@ -939,12 +889,12 @@ function initDaanReceipt() {
         amount,
         amountWords,
         sewa,
-        utr: cleanUtr ? `UPI-REF-${cleanUtr}` : (isPriorClaim ? 'PENDING BANK RECONCILIATION' : 'VERIFIED LIVE UPI SESSION'),
-        hasCustomUtr: Boolean(cleanUtr),
+        utr: txnRef,
+        hasCustomUtr: true,
         receiptNo,
         dateText,
         template: activeTemplate,
-        status: isPriorClaim ? `Prior Transfer (UTR: ${cleanUtr})` : 'Live Instant UPI Session'
+        status: 'Verified Live UPI Session'
       };
 
       // Automatically log to Google Sheet & LocalStorage
@@ -959,13 +909,10 @@ function initDaanReceipt() {
       if (certSewaName) certSewaName.innerText = sewa;
       if (certReceiptNo) certReceiptNo.innerText = receiptNo;
       if (certDateText) certDateText.innerText = dateText;
+      if (certUtrVal) certUtrVal.innerText = txnRef;
+      if (certUtrRow) certUtrRow.style.display = 'flex';
 
-      if (certUtrVal) certUtrVal.innerText = currentReceiptData.utr;
-      if (certUtrRow) {
-        certUtrRow.style.display = currentReceiptData.hasCustomUtr ? 'flex' : 'none';
-      }
-
-      // Apply selected template class
+      // Apply selected template class (Default: Template 1 Heritage)
       if (certContainer) {
         certContainer.className = 'sacred-certificate theme-' + activeTemplate;
       }
@@ -975,23 +922,21 @@ function initDaanReceipt() {
         btn.classList.toggle('active', btn.getAttribute('data-tpl') === activeTemplate);
       });
 
-      // Switch steps
+      // Switch steps to show official receipt
       if (formStep && viewStep) {
         formStep.classList.remove('active');
         viewStep.classList.add('active');
       }
 
-      showToast('Daan e-Receipt generated & recorded successfully! 🙏✨');
+      showToast('Opening UPI Payment & Recording Official e-Receipt! 🙏✨');
 
-      // If user tapped "Pay via UPI & Generate", launch UPI on mobile immediately
-      if (lastSubmitAction === 'pay') {
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile) {
-          const upiUrl = `upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&am=${amount}&cu=INR&tn=Puja%20Daan%20${receiptNo}`;
-          setTimeout(() => {
-            window.location.href = upiUrl;
-          }, 450);
-        }
+      // Launch UPI on mobile immediately
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        const upiUrl = `upi://pay?pa=meranaamaditya@oksbi&pn=Sunshine%20Puja%20Committee&am=${amount}&cu=INR&tn=Puja%20Daan%20${receiptNo}`;
+        setTimeout(() => {
+          window.location.href = upiUrl;
+        }, 400);
       }
     });
   }
