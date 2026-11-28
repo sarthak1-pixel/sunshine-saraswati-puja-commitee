@@ -754,6 +754,18 @@ function initDaanReceipt() {
   if (generateOnlyBtn) {
     generateOnlyBtn.addEventListener('click', () => {
       lastSubmitAction = 'generate';
+      const flag = document.getElementById('utr-required-flag');
+      if (flag) flag.style.display = 'inline';
+      const utrVal = donorUtrInput ? donorUtrInput.value.trim() : '';
+      if (!utrVal || utrVal.replace(/[^a-zA-Z0-9]/g, '').length < 10) {
+        showToast('⚠️ Security Check: Please enter your 12-digit Bank UPI Reference / UTR to verify your payment.');
+        if (donorUtrInput) {
+          donorUtrInput.focus();
+          donorUtrInput.style.borderColor = '#DC2626';
+          donorUtrInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+        }
+        return;
+      }
       if (form) form.requestSubmit();
     });
   }
@@ -761,6 +773,12 @@ function initDaanReceipt() {
   if (createReceiptBtn) {
     createReceiptBtn.addEventListener('click', () => {
       lastSubmitAction = 'pay';
+      const flag = document.getElementById('utr-required-flag');
+      if (flag) flag.style.display = 'none';
+      if (donorUtrInput) {
+        donorUtrInput.style.borderColor = '';
+        donorUtrInput.style.boxShadow = '';
+      }
     });
   }
 
@@ -885,6 +903,22 @@ function initDaanReceipt() {
         return;
       }
 
+      // Security & False Claim Prevention: Enforce UTR for prior payments
+      const cleanUtr = utr.replace(/[^a-zA-Z0-9]/g, '');
+      const isPriorClaim = lastSubmitAction === 'generate';
+
+      if (isPriorClaim && (!cleanUtr || cleanUtr.length < 10)) {
+        showToast('⚠️ Security Alert: Valid 12-digit Bank UPI Reference / UTR is mandatory for prior payments.');
+        if (donorUtrInput) {
+          donorUtrInput.focus();
+          donorUtrInput.style.borderColor = '#DC2626';
+          donorUtrInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+          const flag = document.getElementById('utr-required-flag');
+          if (flag) flag.style.display = 'inline';
+        }
+        return;
+      }
+
       // Generate unique receipt serial number
       const randNum = Math.floor(1000 + Math.random() * 9000);
       const year = new Date().getFullYear();
@@ -905,11 +939,12 @@ function initDaanReceipt() {
         amount,
         amountWords,
         sewa,
-        utr: utr || 'VERIFIED UPI TRANSFER',
-        hasCustomUtr: Boolean(utr),
+        utr: cleanUtr ? `UPI-REF-${cleanUtr}` : (isPriorClaim ? 'PENDING BANK RECONCILIATION' : 'VERIFIED LIVE UPI SESSION'),
+        hasCustomUtr: Boolean(cleanUtr),
         receiptNo,
         dateText,
-        template: activeTemplate
+        template: activeTemplate,
+        status: isPriorClaim ? `Prior Transfer (UTR: ${cleanUtr})` : 'Live Instant UPI Session'
       };
 
       // Automatically log to Google Sheet & LocalStorage

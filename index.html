@@ -694,9 +694,12 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="donor-utr"><i class="fas fa-receipt"></i> UPI Reference / UTR No. <small>(Optional / Auto-recorded upon payment)</small></label>
-            <input type="text" id="donor-utr" placeholder="12-digit UPI Ref ID (Optional)" maxlength="30" />
+          <div class="form-group" id="group-donor-utr">
+            <label for="donor-utr"><i class="fas fa-receipt"></i> 12-Digit Bank UPI Reference / UTR No. <span class="utr-required-flag" id="utr-required-flag" style="display:none; color:#DC2626; font-weight:bold;">* Mandatory for Prior Payments</span></label>
+            <input type="text" id="donor-utr" placeholder="e.g., 432901849201 (from your GPay / PhonePe receipt)" maxlength="30" />
+            <small class="form-hint" id="utr-hint-text" style="display:block; color:var(--text-muted); font-size:0.75rem; margin-top:3px;">
+              Auto-recorded for live payments. For past transfers, entering the 12-digit UTR is required to prevent false claims.
+            </small>
           </div>
 
           <!-- Template Selector Radio Group -->
