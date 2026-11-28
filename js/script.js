@@ -659,8 +659,7 @@ function showToast(message) {
    ========================================================================== */
 
 // Official Google Sheets Webhook URL for Sunshine Enclave Saraswati Puja Committee
-// To activate: Deploy Google Apps Script (from GoogleSheet_Webhook_Code.gs) and paste the Web App URL below
-const GOOGLE_SHEETS_WEBHOOK_URL = ''; // e.g. 'https://script.google.com/macros/s/.../exec'
+const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyV9aWVFMjtOxIKMkGx1-O9M2nwn8PXWNT47j_WfhO-SHxchzSn8b_6BqTvWvkslLYC/exec';
 
 // Log donation to Google Sheets Webhook and preserve in localStorage
 function logDonationToGoogleSheet(data) {
