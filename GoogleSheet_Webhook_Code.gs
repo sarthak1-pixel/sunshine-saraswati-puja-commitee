@@ -101,6 +101,7 @@ function doPost(e) {
 
     // 4. Send Official e-Receipt to Devotee's Email Inbox
     var emailSent = false;
+    var emailError = "";
     if (email && email.indexOf("@") !== -1 && email.indexOf(".") !== -1) {
       try {
         sendReceiptEmail({
@@ -117,6 +118,7 @@ function doPost(e) {
         });
         emailSent = true;
       } catch (mailErr) {
+        emailError = mailErr.toString();
         Logger.log("Email dispatch notice: " + mailErr.toString());
       }
     }
@@ -126,7 +128,8 @@ function doPost(e) {
         result: "success", 
         receiptNo: receiptNo, 
         row: lastRow,
-        emailSent: emailSent 
+        emailSent: emailSent,
+        emailError: emailError || null
       }))
       .setMimeType(ContentService.MimeType.JSON);
 
@@ -292,4 +295,32 @@ function sendReceiptEmail(data) {
     htmlBody: htmlBody,
     name: "Sunshine Enclave Saraswati Puja Committee"
   });
+}
+
+/**
+ * ============================================================================
+ * ONE-CLICK AUTHORIZATION & INBOX TEST FUNCTION
+ * ============================================================================
+ * Instructions:
+ * 1. In the Apps Script toolbar at the top, select "testEmailAndAuthorize"
+ * 2. Click "Run (▶)"
+ * 3. A popup will say "Authorization required" -> Click "Review permissions"
+ * 4. Choose your Google account -> Click "Advanced" -> "Go to Untitled project (unsafe)" -> "Allow"
+ * 5. Check your Gmail inbox - a beautiful test e-Receipt will arrive immediately!
+ */
+function testEmailAndAuthorize() {
+  var myEmail = Session.getEffectiveUser().getEmail() || Session.getActiveUser().getEmail();
+  sendReceiptEmail({
+    receiptNo: "SESPC-2027-TEST-AUTH",
+    devoteeName: "Shri Test Devotee",
+    email: myEmail,
+    phone: "+91 91556 16008",
+    address: "Flat 302, Sunshine Enclave, Dimna, Jamshedpur",
+    amount: 501,
+    amountWords: "Rupees Five Hundred and One Only",
+    sewa: "Community Khichdi Mahaprasad & Bhog",
+    timestamp: Utilities.formatDate(new Date(), "Asia/Kolkata", "dd-MMM-yyyy HH:mm:ss"),
+    utr: "LIVE-TEST-AUTH"
+  });
+  Logger.log("🌸 Test e-Receipt email successfully sent to: " + myEmail);
 }
