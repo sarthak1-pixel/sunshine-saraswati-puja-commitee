@@ -1975,120 +1975,168 @@ section {
   margin-bottom: 20px;
 }
 
-.chip-btn {
-  background: rgba(255, 255, 255, 0.1);
+.chip-btn,
+.form-amount-chip {
+  background: #FFFDF8 !important;
   border: 1.5px solid var(--accent-gold);
-  color: #FFFFFF;
-  padding: 10px 18px;
+  color: #7A0A10 !important;
+  padding: 9px 18px;
   border-radius: var(--radius-full);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-.chip-btn.active, .chip-btn:hover {
-  background: var(--accent-gold);
-  color: var(--dark-maroon);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+.chip-btn small,
+.form-amount-chip small {
+  font-size: 0.74rem;
+  color: #78350F;
+  font-weight: 600;
+}
+
+.chip-btn:hover,
+.form-amount-chip:hover {
+  background: #FEF08A !important;
+  border-color: #FBBF24;
+  transform: translateY(-2px);
+}
+
+.chip-btn.active,
+.form-amount-chip.active {
+  background: linear-gradient(135deg, #FDE047 0%, #D4AF37 100%) !important;
+  color: #4A0307 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(253, 224, 71, 0.6) !important;
+  font-weight: 800;
+  transform: scale(1.05);
+}
+
+.chip-btn.active small,
+.form-amount-chip.active small {
+  color: #4A0307 !important;
+  font-weight: 700;
 }
 
 .custom-amount-box {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1.5px solid var(--accent-gold);
+  background: #FFFFFF !important;
+  border: 2px solid var(--accent-gold);
   border-radius: var(--radius-sm);
-  padding: 4px 14px;
-  max-width: 280px;
+  padding: 8px 14px;
+  max-width: 320px;
   margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .custom-amount-box span {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  color: var(--accent-gold);
-  font-weight: 700;
-  margin-right: 8px;
+  font-size: 1.35rem;
+  color: #7A0A10 !important;
+  font-weight: 800;
+  margin-right: 10px;
 }
 
 .custom-amount-box input {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #FFFFFF;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: #1F1515 !important;
   font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 800;
   width: 100%;
 }
 
 .custom-amount-box input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
+  color: #9CA3AF !important;
+  font-weight: 500;
 }
 
 /* Contribute Section Embedded Form Styles */
-.contribute-intro .daan-receipt-form .form-group {
+.daan-receipt-form .form-group,
+.contribute-intro .form-group {
   margin-bottom: 16px;
 }
 
-.contribute-intro .daan-receipt-form .form-row {
+.daan-receipt-form .form-row,
+.contribute-intro .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 
 @media (max-width: 600px) {
-  .contribute-intro .daan-receipt-form .form-row {
+  .daan-receipt-form .form-row,
+  .contribute-intro .form-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
 }
 
-.contribute-intro .daan-receipt-form label {
+.daan-receipt-form label,
+.contribute-intro label {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: #FFFDF8;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   margin-bottom: 6px;
 }
 
-.contribute-intro .daan-receipt-form label i {
-  color: var(--basanti-yellow);
-  margin-right: 4px;
+.daan-receipt-form label i,
+.contribute-intro label i {
+  color: #FDE047 !important;
+  margin-right: 5px;
 }
 
-.contribute-intro .daan-receipt-form .required {
-  color: #FCA5A5;
+.daan-receipt-form .required,
+.contribute-intro .required {
+  color: #FCA5A5 !important;
+  font-weight: 900;
 }
 
-.contribute-intro .daan-receipt-form .optional-hint {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: #FCEFD2;
+.daan-receipt-form .optional-hint,
+.contribute-intro .optional-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FEF08A !important;
   font-style: italic;
-  margin-left: 4px;
+  margin-left: 6px;
 }
 
-.contribute-intro .daan-receipt-form input,
-.contribute-intro .daan-receipt-form select {
+.daan-receipt-form input,
+.daan-receipt-form select,
+.contribute-intro input,
+.contribute-intro select {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--accent-gold);
-  background: #FFFFFF;
-  color: var(--text-dark);
+  border: 2px solid var(--accent-gold);
+  background: #FFFFFF !important;
+  color: #1F1515 !important;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 600;
   transition: var(--transition);
   outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.contribute-intro .daan-receipt-form input:focus,
-.contribute-intro .daan-receipt-form select:focus {
+.daan-receipt-form input::placeholder,
+.contribute-intro input::placeholder {
+  color: #6B7280 !important;
+  font-weight: 500;
+}
+
+.daan-receipt-form input:focus,
+.daan-receipt-form select:focus,
+.contribute-intro input:focus,
+.contribute-intro select:focus {
   border-color: var(--basanti-yellow);
-  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+  box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.45);
 }
 
 .btn-pay-receipt {
@@ -3066,30 +3114,7 @@ footer {
   }
 }
 
-.daan-receipt-form label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  margin-bottom: 6px;
-}
 
-.daan-receipt-form label i {
-  color: var(--primary-maroon);
-  margin-right: 4px;
-}
-
-.daan-receipt-form .required {
-  color: #DC2626;
-}
-
-.daan-receipt-form .optional-hint {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #64748B;
-  font-style: italic;
-  margin-left: 4px;
-}
 
 .daan-receipt-form input,
 .daan-receipt-form select {
@@ -3112,37 +3137,7 @@ footer {
   box-shadow: 0 0 0 3px rgba(122, 10, 16, 0.15);
 }
 
-/* Form Quick Amount Chips */
-.form-amount-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
-}
 
-.form-amount-chip {
-  padding: 5px 12px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-gold);
-  background: #FFFFFF;
-  color: var(--primary-maroon);
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.form-amount-chip:hover {
-  background: var(--cream-alt);
-  border-color: var(--primary-maroon);
-}
-
-.form-amount-chip.active {
-  background: var(--primary-maroon);
-  color: #FFFFFF;
-  border-color: var(--primary-maroon);
-  box-shadow: 0 2px 6px rgba(122, 10, 16, 0.25);
-}
 
 /* Form Flex Helpers */
 .form-row .flex-2 { flex: 2; }

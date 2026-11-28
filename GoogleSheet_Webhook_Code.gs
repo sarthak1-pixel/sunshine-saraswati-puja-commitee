@@ -152,13 +152,36 @@ function doGet(e) {
 }
 
 /**
+ * Helper to safely substitute data values into HTML templates
+ */
+function replacePlaceholders(html, data) {
+  var formattedAmount = Number(data.amount || 0).toLocaleString('en-IN');
+  var upperDevotee = (data.devoteeName || "Devotee").toUpperCase();
+  var rawDevotee = data.devoteeName || "Devotee";
+
+  return html
+    .split('{{RECEIPT_NO}}').join(data.receiptNo || '')
+    .split('{{DEVOTEE_NAME_UPPER}}').join(upperDevotee)
+    .split('{{DEVOTEE_NAME}}').join(rawDevotee)
+    .split('{{PHONE}}').join(data.phone || 'Not Provided')
+    .split('{{EMAIL}}').join(data.email || '')
+    .split('{{ADDRESS}}').join(data.address || 'Dimna, Jamshedpur')
+    .split('{{AMOUNT}}').join(formattedAmount)
+    .split('{{AMOUNT_WORDS}}').join(data.amountWords || '')
+    .split('{{SEWA}}').join(data.sewa || 'General Puja Sewa')
+    .split('{{UTR}}').join(data.utr || 'Verified UPI')
+    .split('{{TIMESTAMP}}').join(data.timestamp || '')
+    .split('{{DATE_TEXT}}').join(data.dateText || (data.timestamp ? data.timestamp.split(' ')[0] : ''));
+}
+
+/**
  * Builds the official Heritage Parchment PDF and dispatches it via email
  */
 function sendReceiptEmailWithPdf(data) {
   var subject = "🌸 Official Daan Receipt [" + data.receiptNo + "] - Sunshine Enclave Saraswati Puja Committee";
   
   // 1. Generate Heritage Parchment PDF Blob (Landscape A4 matching official template)
-  var pdfHtml = `
+  var rawPdfHtml = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -371,33 +394,33 @@ function sendReceiptEmailWithPdf(data) {
 
       <table class="meta-bar">
         <tr>
-          <td align="left">Receipt No: ${data.receiptNo}</td>
-          <td align="right">Issue Date: ${data.dateText || data.timestamp}</td>
+          <td align="left">Receipt No: {{RECEIPT_NO}}</td>
+          <td align="right">Issue Date: {{DATE_TEXT}}</td>
         </tr>
       </table>
 
       <div class="praise-line">This is to gratefully acknowledge with divine blessings of Maa Saraswati the sacred contribution received from:</div>
       <div class="donor-name-box">
-        <div class="donor-name">SHRI / SMT. ${data.devoteeName.toUpperCase()}</div>
+        <div class="donor-name">SHRI / SMT. {{DEVOTEE_NAME_UPPER}}</div>
       </div>
-      <div class="donor-address">Resident of ${data.address} • Contact: ${data.phone}</div>
+      <div class="donor-address">Resident of {{ADDRESS}} • Contact: {{PHONE}}</div>
 
       <table class="details-tbl">
         <tr>
           <td class="lbl">Sum of Contribution:</td>
-          <td class="val amt-num">₹${Number(data.amount).toLocaleString('en-IN')}/-</td>
+          <td class="val amt-num">₹{{AMOUNT}}/-</td>
         </tr>
         <tr>
           <td class="lbl">Amount in Words:</td>
-          <td class="val" style="font-style: italic;">${data.amountWords}</td>
+          <td class="val" style="font-style: italic;">{{AMOUNT_WORDS}}</td>
         </tr>
         <tr>
           <td class="lbl">Sacred Sewa Allocated:</td>
-          <td class="val" style="font-weight: bold; color: #7A0A10;">${data.sewa}</td>
+          <td class="val" style="font-weight: bold; color: #7A0A10;">{{SEWA}}</td>
         </tr>
         <tr>
           <td class="lbl">Payment Reference / UTR:</td>
-          <td class="val" style="font-family: monospace; font-size: 11px;">${data.utr}</td>
+          <td class="val" style="font-family: monospace; font-size: 11px;">{{UTR}}</td>
         </tr>
       </table>
 
@@ -425,12 +448,13 @@ function sendReceiptEmailWithPdf(data) {
 </html>
 `;
 
+  var pdfHtml = replacePlaceholders(rawPdfHtml, data);
   var pdfBlob = Utilities.newBlob(pdfHtml, "text/html", "receipt.html")
                          .getAs("application/pdf")
                          .setName("Daan_Receipt_" + data.receiptNo + ".pdf");
 
   // 2. Email Body (Rich HTML email with PDF download note)
-  var emailHtml = `
+  var rawEmailHtml = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -460,7 +484,7 @@ function sendReceiptEmailWithPdf(data) {
     <!-- PDF Attachment Callout Banner -->
     <tr>
       <td style="background-color: #ECFDF5; border-bottom: 1px solid #A7F3D0; padding: 12px 20px; text-align: center; color: #065F46; font-size: 13px; font-family: sans-serif; font-weight: bold;">
-        📎 Official Printable PDF Receipt is attached to this email ("Daan_Receipt_${data.receiptNo}.pdf")
+        📎 Official Printable PDF Receipt is attached to this email ("Daan_Receipt_{{RECEIPT_NO}}.pdf")
       </td>
     </tr>
 
@@ -480,10 +504,10 @@ function sendReceiptEmailWithPdf(data) {
         <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px; border-bottom: 1px solid #EAD8B1; padding-bottom: 12px;">
           <tr>
             <td style="font-size: 13px; color: #5C4033; font-family: sans-serif;">
-              <strong>Receipt No:</strong> <span style="color: #7A0A10; font-weight: bold; font-family: monospace; font-size: 14px;">${data.receiptNo}</span>
+              <strong>Receipt No:</strong> <span style="color: #7A0A10; font-weight: bold; font-family: monospace; font-size: 14px;">{{RECEIPT_NO}}</span>
             </td>
             <td align="right" style="font-size: 13px; color: #5C4033; font-family: sans-serif;">
-              <strong>Date:</strong> ${data.timestamp}
+              <strong>Date:</strong> {{TIMESTAMP}}
             </td>
           </tr>
         </table>
@@ -492,23 +516,23 @@ function sendReceiptEmailWithPdf(data) {
         <table width="100%" border="0" cellspacing="0" cellpadding="8" style="background-color: #FFFBF2; border: 1px solid #F1E2C3; border-radius: 8px; margin-bottom: 20px; font-family: sans-serif; font-size: 14px;">
           <tr>
             <td width="35%" style="color: #6C584C; border-bottom: 1px solid #F1E2C3;"><strong>Devotee / Contributor:</strong></td>
-            <td style="color: #2C1810; font-weight: bold; font-size: 15px; border-bottom: 1px solid #F1E2C3;">${data.devoteeName}</td>
+            <td style="color: #2C1810; font-weight: bold; font-size: 15px; border-bottom: 1px solid #F1E2C3;">{{DEVOTEE_NAME}}</td>
           </tr>
           <tr>
             <td style="color: #6C584C; border-bottom: 1px solid #F1E2C3;"><strong>Contact / WhatsApp:</strong></td>
-            <td style="color: #2C1810; border-bottom: 1px solid #F1E2C3;">${data.phone}</td>
+            <td style="color: #2C1810; border-bottom: 1px solid #F1E2C3;">{{PHONE}}</td>
           </tr>
           <tr>
             <td style="color: #6C584C; border-bottom: 1px solid #F1E2C3;"><strong>House / Flat Address:</strong></td>
-            <td style="color: #2C1810; border-bottom: 1px solid #F1E2C3;">${data.address}</td>
+            <td style="color: #2C1810; border-bottom: 1px solid #F1E2C3;">{{ADDRESS}}</td>
           </tr>
           <tr>
             <td style="color: #6C584C; border-bottom: 1px solid #F1E2C3;"><strong>Dedicated Sewa Cause:</strong></td>
-            <td style="color: #7A0A10; font-weight: bold; border-bottom: 1px solid #F1E2C3;">${data.sewa}</td>
+            <td style="color: #7A0A10; font-weight: bold; border-bottom: 1px solid #F1E2C3;">{{SEWA}}</td>
           </tr>
           <tr>
             <td style="color: #6C584C;"><strong>Payment Mode:</strong></td>
-            <td style="color: #047857; font-weight: bold;">Verified Live UPI (${data.utr})</td>
+            <td style="color: #047857; font-weight: bold;">Verified Live UPI ({{UTR}})</td>
           </tr>
         </table>
 
@@ -520,10 +544,10 @@ function sendReceiptEmailWithPdf(data) {
                 Total Sacred Contribution (दान राशि)
               </div>
               <div style="font-size: 32px; font-weight: bold; color: #7A0A10; font-family: 'Georgia', serif; line-height: 1.2;">
-                ₹${Number(data.amount).toLocaleString('en-IN')}/-
+                ₹{{AMOUNT}}/-
               </div>
               <div style="font-size: 13px; color: #5C4033; font-style: italic; margin-top: 4px;">
-                "${data.amountWords}"
+                "{{AMOUNT_WORDS}}"
               </div>
             </td>
           </tr>
@@ -569,6 +593,8 @@ function sendReceiptEmailWithPdf(data) {
 </body>
 </html>
 `;
+
+  var emailHtml = replacePlaceholders(rawEmailHtml, data);
 
   // 3. Dispatch Email with Attached PDF
   MailApp.sendEmail({
