@@ -2764,3 +2764,893 @@ footer {
 .toast-notification i {
   color: var(--accent-gold);
 }
+
+/* ==========================================================================
+   DAAN E-RECEIPT (दान रसीद) SYSTEM & MODAL
+   ========================================================================== */
+.daan-receipt-cta-card {
+  margin-top: 36px;
+  background: rgba(20, 3, 5, 0.55);
+  border: 1.5px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.receipt-cta-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.receipt-cta-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-gold), var(--marigold-orange));
+  color: var(--dark-maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(212, 175, 55, 0.4);
+}
+
+.receipt-cta-text h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.receipt-cta-text p {
+  font-size: 0.88rem;
+  color: #F8EFE4;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-receipt-launch {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 12px 24px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 768px) {
+  .daan-receipt-cta-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  .receipt-cta-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .btn-receipt-launch {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Receipt Modal Backdrop & Container */
+.daan-receipt-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.daan-receipt-modal.active {
+  display: flex;
+}
+
+.receipt-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 2, 4, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.receipt-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--cream-bg);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--accent-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--shadow-gold);
+  padding: 32px 28px;
+  animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.94) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.receipt-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--primary-maroon);
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.receipt-modal-close:hover {
+  color: #B91C1C;
+  transform: scale(1.15);
+}
+
+.receipt-step {
+  display: none;
+}
+
+.receipt-step.active {
+  display: block;
+}
+
+.receipt-modal-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.receipt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(122, 10, 16, 0.08);
+  color: var(--primary-maroon);
+  border: 1px solid var(--border-gold);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.receipt-modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--primary-maroon);
+  margin-bottom: 6px;
+}
+
+.receipt-modal-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Receipt Form Controls */
+.daan-receipt-form .form-group {
+  margin-bottom: 18px;
+}
+
+.daan-receipt-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .daan-receipt-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.daan-receipt-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.daan-receipt-form label i {
+  color: var(--primary-maroon);
+  margin-right: 4px;
+}
+
+.daan-receipt-form .required {
+  color: #DC2626;
+}
+
+.daan-receipt-form input,
+.daan-receipt-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  background: #FFFFFF;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: var(--transition);
+  outline: none;
+}
+
+.daan-receipt-form input:focus,
+.daan-receipt-form select:focus {
+  border-color: var(--primary-maroon);
+  box-shadow: 0 0 0 3px rgba(122, 10, 16, 0.15);
+}
+
+.receipt-form-actions {
+  margin-top: 24px;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   SACRED DIGITAL CERTIFICATE STYLING (THE ACTUAL E-RECEIPT)
+   ========================================================================== */
+.receipt-preview-wrapper {
+  margin-bottom: 24px;
+}
+
+.sacred-certificate {
+  background: #FFFDF8;
+  color: #1F1515;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-border-outer {
+  border: 3px double var(--accent-gold);
+  padding: 6px;
+  background: #FCF9F2;
+}
+
+.cert-border-inner {
+  border: 1px solid rgba(122, 10, 16, 0.35);
+  padding: 24px 20px;
+  position: relative;
+  background: #FFFDF9;
+}
+
+.cert-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--accent-gold);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.cert-logo-wrapper {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-gold);
+  padding: 2px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.cert-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.cert-title-group {
+  flex: 1;
+  text-align: center;
+}
+
+.cert-om-symbol {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--accent-gold);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.cert-org-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--primary-maroon);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin: 2px 0;
+  line-height: 1.25;
+}
+
+.cert-org-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cert-main-heading {
+  display: inline-block;
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 2px 14px;
+  border-radius: var(--radius-full);
+  margin-top: 4px;
+}
+
+.cert-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(212, 175, 55, 0.12);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--primary-maroon);
+  margin-bottom: 16px;
+  border: 1px dashed rgba(212, 175, 55, 0.5);
+}
+
+.cert-body {
+  text-align: center;
+  padding: 4px 10px;
+}
+
+.cert-praise-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.cert-donor-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--primary-maroon);
+  border-bottom: 2px solid var(--accent-gold);
+  display: inline-block;
+  padding: 0 16px 4px;
+  margin-bottom: 4px;
+}
+
+.cert-donor-city {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.cert-details-table {
+  background: #FCF9F2;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin: 0 auto 18px;
+  max-width: 580px;
+  text-align: left;
+}
+
+.cert-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(122, 10, 16, 0.12);
+  font-size: 0.86rem;
+}
+
+.cert-detail-row:last-child {
+  border-bottom: none;
+}
+
+.cert-detail-row .cd-title {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cert-detail-row .cd-value {
+  color: var(--text-dark);
+  font-weight: 700;
+  text-align: right;
+}
+
+.cert-detail-row .highlight-gold {
+  color: var(--primary-maroon);
+  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-weight: 900;
+}
+
+.cert-shloka {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--primary-maroon);
+  background: rgba(254, 240, 138, 0.25);
+  border-left: 3px solid var(--accent-gold);
+  padding: 8px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 16px auto;
+  max-width: 540px;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.cert-stamp-box {
+  flex-shrink: 0;
+}
+
+.official-seal {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px dashed var(--primary-maroon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--primary-maroon);
+  font-size: 0.55rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+  transform: rotate(-8deg);
+}
+
+.official-seal i {
+  font-size: 1rem;
+  color: var(--accent-gold);
+  margin-bottom: 2px;
+}
+
+.cert-sign-group {
+  text-align: right;
+}
+
+.cert-sign-line {
+  width: 140px;
+  height: 1.5px;
+  background: var(--primary-maroon);
+  margin-left: auto;
+  margin-bottom: 4px;
+}
+
+.cert-sign-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary-maroon);
+}
+
+.cert-sign-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cert-sign-comm {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* Receipt Action Buttons */
+.receipt-actions-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-whatsapp-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #25D366;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+  transition: var(--transition);
+}
+
+.btn-whatsapp-share:hover {
+  background: #1EBE5D;
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.btn-secondary-text {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  grid-column: span 3;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.btn-secondary-text:hover {
+  color: var(--primary-maroon);
+}
+
+@media (max-width: 650px) {
+  .receipt-actions-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .btn-secondary-text {
+    grid-column: 1;
+  }
+  .cert-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cert-footer {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .cert-sign-group {
+    text-align: center;
+  }
+  .cert-sign-line {
+    margin: 0 auto 4px;
+  }
+}
+
+/* Print Stylesheet for Physical Paper / PDF Export */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #sacred-certificate, #sacred-certificate * {
+    visibility: visible;
+  }
+  #sacred-certificate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+  }
+  .daan-receipt-modal, .receipt-modal-dialog {
+    position: static;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP COORDINATOR HOTLINE STYLING
+   ========================================================================== */
+.whatsapp-hotline-container {
+  position: fixed;
+  bottom: calc(var(--mobile-bottom-nav-height) + 14px);
+  left: 14px;
+  z-index: 980;
+}
+
+@media (min-width: 992px) {
+  .whatsapp-hotline-container {
+    bottom: 24px;
+    left: 24px;
+  }
+}
+
+.whatsapp-hotline-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+.whatsapp-hotline-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+  color: #FFFFFF;
+}
+
+.hotline-badge-pulse {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FDE047;
+  border: 2px solid #128C7E;
+  animation: pulseGoldRing 2s infinite;
+}
+
+@keyframes pulseGoldRing {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hotline-btn-label {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .whatsapp-hotline-btn {
+    width: auto;
+    height: 44px;
+    border-radius: var(--radius-full);
+    padding: 0 18px 0 14px;
+    gap: 8px;
+  }
+  .hotline-btn-label {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* WhatsApp Coordinator Dialog */
+.whatsapp-hotline-dialog {
+  position: absolute;
+  bottom: 58px;
+  left: 0;
+  width: 330px;
+  max-width: calc(100vw - 28px);
+  background: #FFFDF9;
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 35px rgba(74, 3, 7, 0.25), 0 0 20px rgba(212, 175, 55, 0.3);
+  overflow: hidden;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92) translateY(12px);
+  transform-origin: bottom left;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.whatsapp-hotline-dialog.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.hotline-dialog-header {
+  background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hotline-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotline-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.hotline-title-wrap h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hotline-online-status {
+  font-size: 0.72rem;
+  color: #D1FAE5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  display: inline-block;
+  box-shadow: 0 0 6px #10B981;
+}
+
+.hotline-dialog-close {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: var(--transition);
+  line-height: 1;
+}
+
+.hotline-dialog-close:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.hotline-dialog-body {
+  padding: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.hotline-welcome-note {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  line-height: 1.45;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.hotline-inquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotline-topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  transition: var(--transition);
+  color: var(--text-dark);
+}
+
+.hotline-topic-item:hover {
+  background: rgba(254, 240, 138, 0.25);
+  border-color: var(--accent-gold);
+  transform: translateX(3px);
+  color: var(--primary-maroon);
+}
+
+.topic-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.topic-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-text strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--primary-maroon);
+  line-height: 1.2;
+}
+
+.topic-text span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.hotline-topic-item i {
+  color: var(--accent-gold);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.hotline-dialog-footer {
+  background: var(--cream-alt);
+  border-top: 1px solid var(--border-gold);
+  padding: 10px 14px;
+}
+
+.hotline-direct-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hotline-call-btn {
+  color: var(--primary-maroon);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition);
+}
+
+.hotline-call-btn:hover {
+  color: #B91C1C;
+  text-decoration: underline;
+}

@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initUPIPortal();
   initNavigation();
   initScrollEffects();
+  initDaanReceipt();
+  initWhatsAppHotline();
 });
 
 /* ==========================================================================
@@ -355,9 +357,11 @@ function initUPIPortal() {
   const copyUpiBtn = document.getElementById('btn-copy-upi');
 
   let currentAmount = 501; // Default popular amount
+  window.currentPujaDonationAmount = 501;
 
   function updatePaymentDetails(amount) {
     currentAmount = amount;
+    window.currentPujaDonationAmount = amount;
     if (amountBadge) {
       amountBadge.innerText = `Selected Amount: ₹${amount}`;
     }
@@ -648,4 +652,548 @@ function showToast(message) {
   toast._timer = setTimeout(() => {
     toast.classList.remove('active');
   }, 3200);
+}
+
+/* ==========================================================================
+   12. INSTANT DIGITAL DAAN RECEIPT (दान रसीद) SYSTEM
+   ========================================================================== */
+function initDaanReceipt() {
+  const modal = document.getElementById('daan-receipt-modal');
+  const openBtn = document.getElementById('btn-open-receipt-modal');
+  const closeBtn = document.getElementById('btn-close-receipt-modal');
+  const backdrop = document.getElementById('receipt-modal-backdrop');
+  const form = document.getElementById('daan-receipt-form');
+  const donorNameInput = document.getElementById('donor-name');
+  const donorAmountInput = document.getElementById('donor-amount');
+  const donorSewaSelect = document.getElementById('donor-sewa');
+  const donorUtrInput = document.getElementById('donor-utr');
+  const donorCityInput = document.getElementById('donor-city');
+
+  const formStep = document.getElementById('receipt-form-step');
+  const viewStep = document.getElementById('receipt-view-step');
+  const editBtn = document.getElementById('btn-edit-receipt');
+  const printBtn = document.getElementById('btn-print-receipt');
+  const downloadBtn = document.getElementById('btn-download-receipt-png');
+  const shareBtn = document.getElementById('btn-share-receipt-whatsapp');
+
+  // Certificate display elements
+  const certReceiptNo = document.getElementById('cert-receipt-no');
+  const certDateText = document.getElementById('cert-date-text');
+  const certDonorName = document.getElementById('cert-donor-name');
+  const certDonorCity = document.getElementById('cert-donor-city');
+  const certAmountNum = document.getElementById('cert-amount-num');
+  const certAmountWords = document.getElementById('cert-amount-words');
+  const certSewaName = document.getElementById('cert-sewa-name');
+  const certUtrVal = document.getElementById('cert-utr-val');
+  const certUtrRow = document.getElementById('cert-utr-row');
+
+  let currentReceiptData = null;
+
+  // Open modal handler
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      if (donorAmountInput) {
+        donorAmountInput.value = window.currentPujaDonationAmount || 501;
+      }
+      if (formStep && viewStep) {
+        formStep.classList.add('active');
+        viewStep.classList.remove('active');
+      }
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      if (donorNameInput) {
+        setTimeout(() => donorNameInput.focus(), 200);
+      }
+    });
+  }
+
+  function closeModal() {
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+
+  // Switch to Edit Mode
+  if (editBtn) {
+    editBtn.addEventListener('click', () => {
+      if (formStep && viewStep) {
+        viewStep.classList.remove('active');
+        formStep.classList.add('active');
+      }
+    });
+  }
+
+  // Form Submit -> Generate Certificate
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = donorNameInput.value.trim();
+      const amount = parseInt(donorAmountInput.value, 10);
+      const sewa = donorSewaSelect.value;
+      const utr = donorUtrInput.value.trim();
+      const city = donorCityInput.value.trim() || 'Dimna, Jamshedpur';
+
+      if (!name) {
+        showToast('Please enter your name.');
+        donorNameInput.focus();
+        return;
+      }
+
+      if (isNaN(amount) || amount < 11) {
+        showToast('Please enter a valid contribution amount (min ₹11).');
+        donorAmountInput.focus();
+        return;
+      }
+
+      // Generate unique receipt serial number
+      const randNum = Math.floor(1000 + Math.random() * 9000);
+      const year = new Date().getFullYear();
+      const receiptNo = `SESPC-${year}-D${randNum}`;
+
+      // Format date
+      const now = new Date();
+      const dateOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+      const dateText = now.toLocaleDateString('en-GB', dateOptions);
+
+      // Amount in words
+      const amountWords = numberToIndianWords(amount);
+
+      currentReceiptData = {
+        name,
+        amount,
+        amountWords,
+        sewa,
+        utr: utr || 'VERIFIED SEWA CONTRIBUTION',
+        hasCustomUtr: Boolean(utr),
+        city,
+        receiptNo,
+        dateText
+      };
+
+      // Populate certificate
+      if (certDonorName) certDonorName.innerText = `Shri / Smt. ${name}`;
+      if (certDonorCity) certDonorCity.innerText = `Resident of ${city}`;
+      if (certAmountNum) certAmountNum.innerText = `₹${amount.toLocaleString('en-IN')}/-`;
+      if (certAmountWords) certAmountWords.innerText = amountWords;
+      if (certSewaName) certSewaName.innerText = sewa;
+      if (certReceiptNo) certReceiptNo.innerText = receiptNo;
+      if (certDateText) certDateText.innerText = dateText;
+
+      if (certUtrVal) certUtrVal.innerText = currentReceiptData.utr;
+      if (certUtrRow) {
+        certUtrRow.style.display = currentReceiptData.hasCustomUtr ? 'flex' : 'none';
+      }
+
+      // Switch steps
+      if (formStep && viewStep) {
+        formStep.classList.remove('active');
+        viewStep.classList.add('active');
+      }
+
+      showToast('Daan e-Receipt generated successfully! 🙏');
+    });
+  }
+
+  // Print Receipt
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  // WhatsApp Share Receipt
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      if (!currentReceiptData) return;
+      const text = `🙏 *Jai Maa Saraswati!*\n\nI have proudly contributed to the sacred *Sunshine Enclave Saraswati Puja Mahotsav 2027* (Dimna, Jamshedpur).\n\n📜 *Official Daan e-Receipt:* ${currentReceiptData.receiptNo}\n👤 *Devotee:* ${currentReceiptData.name}\n💰 *Amount:* ₹${currentReceiptData.amount.toLocaleString('en-IN')} (${currentReceiptData.amountWords})\n🌸 *Sewa:* ${currentReceiptData.sewa}\n\nJoin the celebration & contribute online via UPI:\n👉 https://sarthak1-pixel.github.io/sunshine-saraswati-puja-commitee/`;
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  // High-Resolution 2x PNG Export via HTML5 Canvas
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentReceiptData) return;
+      downloadReceiptAsPNG(currentReceiptData);
+    });
+  }
+}
+
+// Convert Number to Indian Words format
+function numberToIndianWords(num) {
+  const n = parseInt(num, 10);
+  if (isNaN(n) || n === 0) return 'Rupees Zero Only';
+
+  const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+    'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+  function convertTwo(v) {
+    if (v < 20) return ones[v];
+    return tens[Math.floor(v / 10)] + (v % 10 !== 0 ? ' ' + ones[v % 10] : '');
+  }
+
+  function convertThree(v) {
+    let str = '';
+    if (Math.floor(v / 100) > 0) {
+      str += ones[Math.floor(v / 100)] + ' Hundred ';
+      v %= 100;
+    }
+    if (v > 0) {
+      str += (str.length > 0 ? 'and ' : '') + convertTwo(v);
+    }
+    return str.trim();
+  }
+
+  let words = '';
+  const crore = Math.floor(n / 10000000);
+  let rem = n % 10000000;
+  const lakh = Math.floor(rem / 100000);
+  rem %= 100000;
+  const thousand = Math.floor(rem / 1000);
+  rem %= 1000;
+
+  if (crore > 0) words += convertThree(crore) + ' Crore ';
+  if (lakh > 0) words += convertTwo(lakh) + ' Lakh ';
+  if (thousand > 0) words += convertTwo(thousand) + ' Thousand ';
+  if (rem > 0) words += convertThree(rem);
+
+  return 'Rupees ' + words.trim() + ' Only';
+}
+
+// High-Resolution Canvas Renderer for Official Certificate
+function downloadReceiptAsPNG(data) {
+  const canvas = document.getElementById('receipt-export-canvas') || document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 840;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#FFFDF8';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Outer Gold Double Border
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+  // Inner maroon delicate line
+  ctx.strokeStyle = 'rgba(122, 10, 16, 0.4)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
+
+  // Corner Ornaments
+  drawCornerFiligree(ctx, 48, 48);
+  drawCornerFiligree(ctx, canvas.width - 48, 48, true, false);
+  drawCornerFiligree(ctx, 48, canvas.height - 48, false, true);
+  drawCornerFiligree(ctx, canvas.width - 48, canvas.height - 48, true, true);
+
+  // Header Logo (use logo.png)
+  const logoImg = document.getElementById('logo') || document.querySelector('.brand-emblem img');
+  if (logoImg && logoImg.complete) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(140, 120, 48, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(logoImg, 92, 72, 96, 96);
+    ctx.restore();
+
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(140, 120, 48, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Header Text
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#B45309';
+  ctx.font = 'bold 18px Cinzel, Georgia, serif';
+  ctx.fillText('॥ श्री सरस्वत्यै नमः ॥', 660, 85);
+
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 30px Cinzel, Georgia, serif';
+  ctx.fillText('SUNSHINE ENCLAVE SARASWATI PUJA COMMITTEE', 660, 122);
+
+  ctx.fillStyle = '#5C4B4B';
+  ctx.font = '600 15px Montserrat, sans-serif';
+  ctx.fillText('Dimna, Mango, Jamshedpur, Jharkhand • Regd. Estd. 2011', 660, 148);
+
+  // Badge
+  ctx.fillStyle = '#7A0A10';
+  drawRoundedRect(ctx, 510, 165, 300, 30, 15);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 13px Cinzel, Georgia, serif';
+  ctx.fillText('दान व सहयोग पावती • DAAN E-RECEIPT', 660, 185);
+
+  // Meta Bar
+  ctx.fillStyle = 'rgba(212, 175, 55, 0.12)';
+  drawRoundedRect(ctx, 80, 215, 1040, 36, 6);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 14px Montserrat, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Receipt No: ${data.receiptNo}`, 105, 238);
+  ctx.textAlign = 'right';
+  ctx.fillText(`Issue Date: ${data.dateText}`, 1095, 238);
+
+  // Acknowledgement text
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#5C4B4B';
+  ctx.font = 'italic 16px Georgia, serif';
+  ctx.fillText('This is to gratefully acknowledge with divine blessings of Maa Saraswati the sacred contribution received from:', 600, 285);
+
+  // Donor Name
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 32px Cinzel, Georgia, serif';
+  ctx.fillText(`Shri / Smt. ${data.name}`, 600, 335);
+
+  // Decorative underline under name
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(350, 348);
+  ctx.lineTo(850, 348);
+  ctx.stroke();
+
+  // Donor City
+  ctx.fillStyle = '#5C4B4B';
+  ctx.font = '600 15px Montserrat, sans-serif';
+  ctx.fillText(`Resident of ${data.city}`, 600, 375);
+
+  // Details Box
+  ctx.fillStyle = '#FCF9F2';
+  drawRoundedRect(ctx, 160, 400, 880, 170, 8);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.6)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Details Rows
+  ctx.font = '600 16px Montserrat, sans-serif';
+  ctx.fillStyle = '#5C4B4B';
+  ctx.textAlign = 'left';
+
+  ctx.fillText('Sum of Contribution:', 190, 435);
+  ctx.fillText('Amount in Words:', 190, 470);
+  ctx.fillText('Sacred Sewa Allocated:', 190, 505);
+  ctx.fillText('Payment Reference / UTR:', 190, 540);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 22px Cinzel, Georgia, serif';
+  ctx.fillText(`₹${data.amount.toLocaleString('en-IN')}/-`, 1010, 436);
+
+  ctx.font = 'italic 16px Georgia, serif';
+  ctx.fillStyle = '#1F1515';
+  ctx.fillText(data.amountWords, 1010, 470);
+
+  ctx.font = 'bold 15px Montserrat, sans-serif';
+  ctx.fillStyle = '#7A0A10';
+  ctx.fillText(data.sewa, 1010, 505);
+
+  ctx.font = '600 14px monospace, sans-serif';
+  ctx.fillStyle = '#5C4B4B';
+  ctx.fillText(data.utr, 1010, 540);
+
+  // Sacred Shloka Box
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.25)';
+  drawRoundedRect(ctx, 220, 590, 760, 54, 6);
+  ctx.fill();
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'italic bold 15px Cinzel, Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('विद्या ददाति विनयं विनयाद् याति पात्रताम् | पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥', 600, 622);
+
+  // Official Seal Stamp on Bottom-Left
+  drawOfficialSeal(ctx, 240, 725);
+
+  // Signatory on Bottom-Right
+  ctx.textAlign = 'right';
+  ctx.strokeStyle = '#7A0A10';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(850, 720);
+  ctx.lineTo(1040, 720);
+  ctx.stroke();
+
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 16px Montserrat, sans-serif';
+  ctx.fillText('Authorized Signatory', 1040, 742);
+  ctx.fillStyle = '#5C4B4B';
+  ctx.font = '600 13px Montserrat, sans-serif';
+  ctx.fillText('President / General Secretary', 1040, 760);
+  ctx.fillStyle = '#D4AF37';
+  ctx.font = 'bold 12px Montserrat, sans-serif';
+  ctx.fillText('Sunshine Enclave Puja Committee, Dimna', 1040, 778);
+
+  // Trigger Download
+  const link = document.createElement('a');
+  const safeName = data.name.replace(/[^a-zA-Z0-9]/g, '_');
+  link.download = `Sunshine_Puja_Receipt_${safeName}_${data.receiptNo}.png`;
+  link.href = canvas.toDataURL('image/png');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('Official e-Receipt downloaded successfully! 📄✨');
+}
+
+// Canvas Helper: Draw Rounded Rectangles
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+// Canvas Helper: Corner Filigree Flourish
+function drawCornerFiligree(ctx, x, y, flipX = false, flipY = false) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (flipX) ctx.scale(-1, 1);
+  if (flipY) ctx.scale(1, -1);
+
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(24, 0);
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, 24);
+  ctx.stroke();
+
+  ctx.fillStyle = '#D4AF37';
+  ctx.beginPath();
+  ctx.arc(6, 6, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Canvas Helper: Draw Official Verification Seal
+function drawOfficialSeal(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-0.1);
+
+  ctx.strokeStyle = '#7A0A10';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([5, 3]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 48, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.6)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 42, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#D4AF37';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('ॐ', 0, -18);
+
+  ctx.fillStyle = '#7A0A10';
+  ctx.font = 'bold 9px Montserrat, sans-serif';
+  ctx.fillText('OFFICIAL DIGITAL SEAL', 0, -2);
+  ctx.font = 'bold 12px Cinzel, Georgia, serif';
+  ctx.fillText('SESPC 2027', 0, 14);
+  ctx.fillStyle = '#B45309';
+  ctx.font = 'bold 9px Montserrat, sans-serif';
+  ctx.fillText('★ VERIFIED ★', 0, 28);
+
+  ctx.restore();
+}
+
+/* ==========================================================================
+   13. DIRECT WHATSAPP COORDINATOR HOTLINE
+   ========================================================================== */
+function initWhatsAppHotline() {
+  const launcherBtn = document.getElementById('whatsappHotlineBtn');
+  const dialog = document.getElementById('whatsappHotlineDialog');
+  const closeBtn = document.getElementById('whatsappHotlineClose');
+  const topicItems = document.querySelectorAll('.hotline-topic-item');
+
+  // Official Hotline Contact Number
+  const HOTLINE_PHONE = '919100000000'; // Default helpline desk
+
+  const TOPIC_MESSAGES = {
+    bhog: 'Namaskar! I would like to inquire about the community Khichdi Mahaprasad & Bhog distribution timings for Saraswati Puja on 11th Feb 2027 at Sunshine Enclave.',
+    cultural: 'Namaskar! I want to register a participant for the Cultural Sandhya (dance/music/drama) on 11th Feb evening.',
+    anjali: 'Namaskar! Please share the morning Pushpanjali & Maha Anjali sankalpa timings for Saraswati Puja on Thursday, 11th Feb 2027.',
+    sponsor: 'Namaskar! I would like to sponsor a special puja sewa or Vidya kits for Sunshine Enclave Saraswati Puja 2027.',
+    route: 'Namaskar! Please share directions and parking guidance for reaching Sunshine Enclave Pandal in Dimna, Mango, Jamshedpur.',
+    general: 'Namaskar! I have a general query regarding the Sunshine Enclave Saraswati Puja 2027 celebrations.'
+  };
+
+  function toggleDialog(open) {
+    if (!dialog) return;
+    const shouldOpen = typeof open === 'boolean' ? open : !dialog.classList.contains('active');
+    dialog.classList.toggle('active', shouldOpen);
+  }
+
+  if (launcherBtn) {
+    launcherBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDialog();
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDialog(false);
+    });
+  }
+
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (dialog && dialog.classList.contains('active')) {
+      if (!dialog.contains(e.target) && !launcherBtn.contains(e.target)) {
+        toggleDialog(false);
+      }
+    }
+  });
+
+  // Handle Quick Topic Item Clicks
+  topicItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const topicKey = item.getAttribute('data-topic');
+      const messageText = TOPIC_MESSAGES[topicKey] || TOPIC_MESSAGES.general;
+      const waUrl = `https://api.whatsapp.com/send?phone=${HOTLINE_PHONE}&text=${encodeURIComponent(messageText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      toggleDialog(false);
+    });
+  });
 }

@@ -613,9 +613,194 @@
             </div>
           </div>
         </div>
+
+        <!-- Daan e-Receipt Generator Card -->
+        <div class="daan-receipt-cta-card">
+          <div class="receipt-cta-content">
+            <div class="receipt-cta-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div class="receipt-cta-text">
+              <h4>Instant Digital Daan e-Receipt (दान रसीद)</h4>
+              <p>Made a contribution? Generate & download your official committee-certified e-receipt with verified digital seal, serial number, and personalized blessings.</p>
+            </div>
+          </div>
+          <button id="btn-open-receipt-modal" class="btn-primary-gold btn-receipt-launch">
+            <i class="fas fa-file-invoice-dollar"></i> Generate Official e-Receipt
+          </button>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- ==========================================================================
+       OFFICIAL DAAN E-RECEIPT MODAL (दान रसीद)
+       ========================================================================== -->
+  <div id="daan-receipt-modal" class="daan-receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="receipt-modal-backdrop" id="receipt-modal-backdrop"></div>
+    <div class="receipt-modal-dialog">
+      <button class="receipt-modal-close" id="btn-close-receipt-modal" aria-label="Close Daan Receipt Modal">&times;</button>
+      
+      <!-- Step 1: Input Details -->
+      <div id="receipt-form-step" class="receipt-step active">
+        <div class="receipt-modal-header">
+          <span class="receipt-badge"><i class="fas fa-om"></i> Sacred Offering Record</span>
+          <h3 id="receiptModalTitle">Generate Digital Daan Receipt</h3>
+          <p>Enter your details below to generate your official committee-certified e-receipt with digital seal.</p>
+        </div>
+
+        <form id="daan-receipt-form" class="daan-receipt-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="donor-name"><i class="fas fa-user"></i> Devotee / Contributor Name <span class="required">*</span></label>
+            <input type="text" id="donor-name" placeholder="e.g., Rajesh Sharma & Family" required maxlength="60" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-amount"><i class="fas fa-rupee-sign"></i> Amount Contributed (₹) <span class="required">*</span></label>
+              <input type="number" id="donor-amount" placeholder="e.g., 501" min="11" required />
+            </div>
+
+            <div class="form-group">
+              <label for="donor-sewa"><i class="fas fa-hand-holding-heart"></i> Sewa / Cause</label>
+              <select id="donor-sewa">
+                <option value="Community Khichdi Mahaprasad & Bhog">Mahaprasad & Bhog Sewa</option>
+                <option value="Saraswati Puja Sanctum & Idol Sponsor">Maa Pratima & Sanctum Sponsor</option>
+                <option value="Vidya Kits & Student Education Fund">Vidya Kits & Education Fund</option>
+                <option value="Cultural Sandhya & Lighting Patron">Cultural Sandhya & Illumination</option>
+                <option value="Pushpanjali & Maha Anjali Sankalpa">Pushpanjali & Maha Anjali</option>
+                <option value="General Festival Organization Fund">General Festival Fund</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-utr"><i class="fas fa-receipt"></i> UPI Reference / UTR No. <small>(Optional)</small></label>
+              <input type="text" id="donor-utr" placeholder="12-digit UPI Ref ID" maxlength="30" />
+            </div>
+
+            <div class="form-group">
+              <label for="donor-city"><i class="fas fa-map-marker-alt"></i> City / Colony <small>(Optional)</small></label>
+              <input type="text" id="donor-city" placeholder="e.g., Dimna, Jamshedpur" value="Dimna, Jamshedpur" maxlength="40" />
+            </div>
+          </div>
+
+          <div class="receipt-form-actions">
+            <button type="submit" id="btn-create-receipt" class="btn-primary-gold btn-block">
+              <i class="fas fa-certificate"></i> Generate & View e-Receipt
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Live Receipt View & Download -->
+      <div id="receipt-view-step" class="receipt-step">
+        <div class="receipt-preview-wrapper" id="receipt-preview-wrapper">
+          <!-- The visual certificate -->
+          <div class="sacred-certificate" id="sacred-certificate">
+            <div class="cert-border-outer">
+              <div class="cert-border-inner">
+                <!-- Header -->
+                <div class="cert-header">
+                  <div class="cert-logo-wrapper">
+                    <img src="logo.png" alt="Sunshine Enclave Puja Emblem" class="cert-logo-img" />
+                  </div>
+                  <div class="cert-title-group">
+                    <div class="cert-om-symbol">॥ श्री सरस्वत्यै नमः ॥</div>
+                    <h2 class="cert-org-name">SUNSHINE ENCLAVE SARASWATI PUJA COMMITTEE</h2>
+                    <div class="cert-org-sub">Dimna, Mango, Jamshedpur, Jharkhand • Regd. Estd. 2011</div>
+                    <div class="cert-main-heading">दान व सहयोग पावती • DAAN E-RECEIPT</div>
+                  </div>
+                </div>
+
+                <div class="cert-meta-bar">
+                  <div class="cert-meta-item">
+                    <span class="meta-label">Receipt No:</span>
+                    <strong id="cert-receipt-no">SESPC-2027-D4892</strong>
+                  </div>
+                  <div class="cert-meta-item">
+                    <span class="meta-label">Issue Date:</span>
+                    <strong id="cert-date-text">28-Nov-2026</strong>
+                  </div>
+                </div>
+
+                <div class="cert-body">
+                  <p class="cert-praise-text">
+                    This is to gratefully acknowledge and certify with divine blessings of Maa Saraswati the sacred contribution received from:
+                  </p>
+                  <div class="cert-donor-name" id="cert-donor-name">Shri Rajesh Sharma & Family</div>
+                  <div class="cert-donor-city" id="cert-donor-city">Resident of Dimna, Jamshedpur</div>
+
+                  <div class="cert-details-table">
+                    <div class="cert-detail-row">
+                      <span class="cd-title">Sum of Amount:</span>
+                      <span class="cd-value highlight-gold" id="cert-amount-num">₹501/-</span>
+                    </div>
+                    <div class="cert-detail-row">
+                      <span class="cd-title">Amount in Words:</span>
+                      <span class="cd-value italic" id="cert-amount-words">Rupees Five Hundred and One Only</span>
+                    </div>
+                    <div class="cert-detail-row">
+                      <span class="cd-title">Sacred Sewa:</span>
+                      <span class="cd-value" id="cert-sewa-name">Community Khichdi Mahaprasad & Bhog</span>
+                    </div>
+                    <div class="cert-detail-row" id="cert-utr-row">
+                      <span class="cd-title">Transaction Ref / UTR:</span>
+                      <span class="cd-value monospace" id="cert-utr-val">UPI-REF-928374829102</span>
+                    </div>
+                  </div>
+
+                  <!-- Shloka Banner -->
+                  <div class="cert-shloka">
+                    विद्या ददाति विनयं विनयाद् याति पात्रताम् |<br>
+                    पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम् ॥
+                  </div>
+                </div>
+
+                <!-- Footer Signatures & Official Stamp -->
+                <div class="cert-footer">
+                  <div class="cert-stamp-box">
+                    <div class="official-seal">
+                      <i class="fas fa-om"></i>
+                      <span>OFFICIAL DIGITAL SEAL</span>
+                      <strong>SESPC 2027</strong>
+                      <small>VERIFIED</small>
+                    </div>
+                  </div>
+                  <div class="cert-sign-group">
+                    <div class="cert-sign-line"></div>
+                    <span class="cert-sign-title">Authorized Signatory</span>
+                    <span class="cert-sign-sub">President / General Secretary</span>
+                    <span class="cert-sign-comm">Sunshine Puja Committee, Dimna</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden canvas for 2x retina image export -->
+        <canvas id="receipt-export-canvas" style="display:none;"></canvas>
+
+        <!-- Receipt Actions -->
+        <div class="receipt-actions-bar">
+          <button id="btn-download-receipt-png" class="btn-primary-gold">
+            <i class="fas fa-download"></i> Download Official e-Receipt (PNG)
+          </button>
+          <button id="btn-share-receipt-whatsapp" class="btn-whatsapp-share">
+            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+          </button>
+          <button id="btn-print-receipt" class="btn-outline-cream">
+            <i class="fas fa-print"></i> Print / Save as PDF
+          </button>
+          <button id="btn-edit-receipt" class="btn-secondary-text">
+            <i class="fas fa-edit"></i> Edit Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 
 
@@ -733,6 +918,107 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==========================================================================
+       FLOATING WHATSAPP COORDINATOR HOTLINE
+       ========================================================================== -->
+  <div class="whatsapp-hotline-container" id="whatsappHotline">
+    <!-- Floating Pulsing Launcher Button -->
+    <button class="whatsapp-hotline-btn" id="whatsappHotlineBtn" aria-label="Open WhatsApp Coordinator Helpline" title="Puja Sewa & WhatsApp Helpline">
+      <i class="fab fa-whatsapp"></i>
+      <span class="hotline-badge-pulse" aria-hidden="true"></span>
+      <span class="hotline-btn-label">Helpline</span>
+    </button>
+
+    <!-- Interactive Coordinator Dialog Modal -->
+    <div class="whatsapp-hotline-dialog" id="whatsappHotlineDialog" role="dialog" aria-modal="true" aria-labelledby="hotlineDialogTitle">
+      <div class="hotline-dialog-header">
+        <div class="hotline-header-info">
+          <div class="hotline-avatar">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div class="hotline-title-wrap">
+            <h4 id="hotlineDialogTitle">Puja Sewa & Helpline Hub</h4>
+            <div class="hotline-online-status">
+              <span class="status-dot"></span> Volunteers Active • Dimna
+            </div>
+          </div>
+        </div>
+        <button class="hotline-dialog-close" id="whatsappHotlineClose" aria-label="Close Helpline">&times;</button>
+      </div>
+
+      <div class="hotline-dialog-body">
+        <p class="hotline-welcome-note">
+          🙏 <strong>Namaskar!</strong> How can the Sunshine Enclave Committee assist you? Tap any topic to chat directly on WhatsApp:
+        </p>
+
+        <div class="hotline-inquiry-list">
+          <a href="#" class="hotline-topic-item" data-topic="bhog">
+            <div class="topic-icon">🍲</div>
+            <div class="topic-text">
+              <strong>Mahaprasad & Bhog Schedule</strong>
+              <span>Khichdi Bhog timings, prasad distribution & token info</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+
+          <a href="#" class="hotline-topic-item" data-topic="cultural">
+            <div class="topic-icon">🎭</div>
+            <div class="topic-text">
+              <strong>Cultural Program Participation</strong>
+              <span>Register for dance, music & drama on 11th Feb evening</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+
+          <a href="#" class="hotline-topic-item" data-topic="anjali">
+            <div class="topic-icon">🌸</div>
+            <div class="topic-text">
+              <strong>Pushpanjali & Puja Timings</strong>
+              <span>Morning Maha Anjali schedule, priest sankalpa timings</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+
+          <a href="#" class="hotline-topic-item" data-topic="sponsor">
+            <div class="topic-icon">💛</div>
+            <div class="topic-text">
+              <strong>Sponsor Sewa / Daan Query</strong>
+              <span>Special puja sponsorship, student vidya kits, receipts</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+
+          <a href="#" class="hotline-topic-item" data-topic="route">
+            <div class="topic-icon">📍</div>
+            <div class="topic-text">
+              <strong>Pandal Location & Parking Route</strong>
+              <span>Directions from Dimna Chowk, vehicle parking guidance</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+
+          <a href="#" class="hotline-topic-item" data-topic="general">
+            <div class="topic-icon">💬</div>
+            <div class="topic-text">
+              <strong>Direct Chat with Coordinator</strong>
+              <span>Have a specific query? Message our committee desk</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hotline-dialog-footer">
+        <div class="hotline-direct-contact">
+          <span>Elder / Urgent Assistance:</span>
+          <a href="tel:+919431100000" class="hotline-call-btn">
+            <i class="fas fa-phone-alt"></i> Call Committee Desk
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Back to Top Button -->
   <button id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to Top">
